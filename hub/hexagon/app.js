@@ -235,8 +235,6 @@ $("#grow-rows").innerHTML=grow.map(function(g,i){return '<div style="--k:'+i+'">
 
 /* ---------- 流程 ---------- */
 flow("path-flow",[["看見或搜到","Instagram 貼文與 Reels，或 Google 搜尋結果"],["確認品牌","個人檔案、官網與 Google 商家檔案"],["LINE 諮詢","珠寶訂製諮詢，一對一專人回覆"],["台中門市鑑賞","親自試戴，確認材質與光澤"]]);
-var msteps=[["月初對齊","確認本月主軸、要推的系列與節慶。"],["素材與研究","hexagon 提供實拍與商品資訊，我們企劃腳本，並整理搜尋需求。"],["製作與審稿","貼文、影片與文章完成後，交 hexagon 確認用字。"],["發布與優化","依排程發布，並依約定範圍調整官網與商家檔案。"],["月底回顧","整理社群與搜尋數據，說明哪些有效，調整下月方向。"]];
-$("#month-steps").innerHTML=msteps.map(function(s,i){return '<li style="--k:'+i+'"><b>'+s[0]+'</b>'+s[1]+'</li>'}).join("");
 
 /* ---------- 放大檢視 ---------- */
 var lb=$("#lb"),lbImg=$("#lb-img"),lbFrom=null;
