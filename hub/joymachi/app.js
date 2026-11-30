@@ -68,7 +68,7 @@ var PLANS={
   var r='';PRICE.forEach(function(p,k){r+='<tr><td>'+p.label+'</td><td>'+(k?p.tot:'—')+'</td><td>'+(k?p.nb:'—')+'</td><td>'+(p.core||'—')+'</td><td>'+fmt(p.net)+'</td><td>'+fmt(Math.round(p.net*1.05))+'</td></tr>'});
   return '<h3>月付方案：達標級距</h3><p class="mn">一開始從約 120 組候選字選定 100 組正式字。級距看當月在 Google 前 10 名的字數，三項條件要同時符合（組數皆為至少）。</p><div class="pwrap"><table class="price"><thead><tr><th>級距</th><th>總達標字</th><th>其中非品牌字</th><th>其中核心字</th><th>未稅月費</th><th>含稅月費</th></tr></thead><tbody>'+r+'</tbody></table></div>'+
   '<h3>每月固定包含</h3><ul><li>至少 1 篇 SEO 文章（2,000 字以上、2 至 3 張圖、免費修改 3 次）</li><li>核心頁面優化，約 5 個設計頁，內容雙方討論後定案</li><li>索引、網站地圖、內部連結與標題描述等技術優化</li><li>AI 搜尋可讀性整理：規格、FAQ、結構化資料</li><li>每月成效月報，逐字列出 100 組字的數字</li></ul>'+
-  '<h3>怎麼算</h3><ul><li>前 3 個月固定基礎月費。</li><li>第 4 個月起，依前一完整月 Search Console 資料（網頁、台灣、全部裝置）計算，每月重算。</li><li>當月有曝光且平均排名在 10 以內，算一組達標；達標比例＝達標組數 ÷ 100。</li><li>品牌字指含揪麻吉、汪喵揪了走等品牌名稱的搜尋詞；核心字為雙方標記的 10 組主力字。</li><li>最高級距需至少 2 組核心字達標；達最高級距，下個月多送 1 篇文章。</li><li>排名掉了，費用跟著降。</li></ul>'})()
+  '<h3>怎麼算</h3><ul><li>最短合作 6 個月，每月付費、不需一次付清；滿 6 個月後可每月續約或停止。</li><li>前 3 個月固定基礎月費。</li><li>第 4 個月起，依前一完整月 Search Console 資料（網頁、台灣、全部裝置）計算，每月重算。</li><li>當月有曝光且平均排名在 10 以內，算一組達標；達標比例＝達標組數 ÷ 100。</li><li>品牌字指含揪麻吉、汪喵揪了走等品牌名稱的搜尋詞；核心字為雙方標記的 10 組主力字。</li><li>最高級距需至少 2 組核心字達標；達最高級距，下個月多送 1 篇文章。</li><li>排名掉了，費用跟著降。</li></ul>'})()
 };
 $$('[data-plan]').forEach(function(b){b.addEventListener('click',function(){$('#plancontent').innerHTML=PLANS[b.dataset.plan];$('#plan').hidden=false;$('#plan .modal-c').scrollTop=0})});
 
