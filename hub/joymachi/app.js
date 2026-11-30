@@ -59,9 +59,18 @@ function renderCase(id){
 var tb10=$('#tabs10');CASES.forEach(function(c){var b=document.createElement('button');b.setAttribute('role','tab');b.dataset.id=c.id;b.textContent=c.name;b.addEventListener('click',function(){renderCase(c.id)});tb10.appendChild(b)});
 renderCase('dy');
 
-/* 月付級距 */
-var tr=$('.tiers');PRICE.forEach(function(p,k){var d=document.createElement('div');d.setAttribute('role','listitem');if(k===PRICE.length-1)d.className='top';
-  d.innerHTML='<span>'+(k?'達標 '+p.pct:'基礎')+'</span><b>'+fmt(Math.round(p.net*1.05))+'</b>';tr.appendChild(d)});
+/* 方案細節 */
+var yearHtml=function(t,price,n,avg){return '<h3>'+t+'　'+price+'（未稅）</h3><ul><li>平均每月約 '+avg+'</li><li>SEO 文章共 '+n+' 篇，每篇 2,000 字以上、2 至 3 張圖</li><li>網站優化：全站標題與描述、效能與技術優化</li><li>關鍵字拓展與長尾字建議</li><li>成效追蹤、持續優化與每月月報</li></ul>'};
+var PLANS={
+ y2:yearHtml('2 年約','NT$180,000',15,'NT$7,500'),
+ y3:yearHtml('3 年約','NT$240,000',20,'NT$6,667'),
+ m:(function(){
+  var r='';PRICE.forEach(function(p,k){r+='<tr><td>'+p.label+'</td><td>'+(k?p.tot:'—')+'</td><td>'+(k?p.nb:'—')+'</td><td>'+(p.core||'—')+'</td><td>'+fmt(p.net)+'</td><td>'+fmt(Math.round(p.net*1.05))+'</td></tr>'});
+  return '<h3>月付方案：達標級距</h3><p class="mn">一開始從約 120 組候選字選定 100 組正式字。級距看當月在 Google 前 10 名的字數，三項條件要同時符合（組數皆為至少）。</p><div class="pwrap"><table class="price"><thead><tr><th>級距</th><th>總達標字</th><th>其中非品牌字</th><th>其中核心字</th><th>未稅月費</th><th>含稅月費</th></tr></thead><tbody>'+r+'</tbody></table></div>'+
+  '<h3>每月固定包含</h3><ul><li>至少 1 篇 SEO 文章（2,000 字以上、2 至 3 張圖、免費修改 3 次）</li><li>核心頁面優化，約 5 個設計頁，內容雙方討論後定案</li><li>索引、網站地圖、內部連結與標題描述等技術優化</li><li>AI 搜尋可讀性整理：規格、FAQ、結構化資料</li><li>每月成效月報，逐字列出 100 組字的數字</li></ul>'+
+  '<h3>怎麼算</h3><ul><li>前 3 個月固定基礎月費。</li><li>第 4 個月起，依前一完整月 Search Console 資料（網頁、台灣、全部裝置）計算，每月重算。</li><li>當月有曝光且平均排名在 10 以內，算一組達標；達標比例＝達標組數 ÷ 100。</li><li>品牌字指含揪麻吉、汪喵揪了走等品牌名稱的搜尋詞；核心字為雙方標記的 10 組主力字。</li><li>最高級距需至少 2 組核心字達標；達最高級距，下個月多送 1 篇文章。</li><li>排名掉了，費用跟著降。</li></ul>'})()
+};
+$$('[data-plan]').forEach(function(b){b.addEventListener('click',function(){$('#plancontent').innerHTML=PLANS[b.dataset.plan];$('#plan').hidden=false;$('#plan .modal-c').scrollTop=0})});
 
 /* 導覽 */
 var toc=$('#toc'),tl=$('#toclist');
@@ -83,7 +92,7 @@ function go(i,instant){
 }
 var lock=0;
 function wheel(e){
-  if(!document.body.classList.contains('paged')||!$('#lb').hidden||!$('#src').hidden||!toc.hidden)return;
+  if(!document.body.classList.contains('paged')||!$('#lb').hidden||!$('#src').hidden||!$('#plan').hidden||!toc.hidden)return;
   var s=slides[cur],atEnd=s.scrollTop+s.clientHeight>=s.scrollHeight-2,atTop=s.scrollTop<=0,now=Date.now();
   if(now<lock||Math.abs(e.deltaY)<20)return;
   if(e.deltaY>0&&atEnd&&cur<N-1){lock=now+800;go(cur+1)}
@@ -102,7 +111,7 @@ var ty;document.addEventListener('touchstart',function(e){ty=e.touches[0].client
 $('#pg').addEventListener('click',function(){toc.hidden=!toc.hidden});
 $('#tocx').addEventListener('click',function(){toc.hidden=true});
 $('#srcbtn').addEventListener('click',function(){toc.hidden=true;$('#src').hidden=false});
-function closeModals(){$('#src').hidden=true;$('#lb').hidden=true}
+function closeModals(){$$('.modal').forEach(function(m){m.hidden=true})}
 $$('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m||e.target.hasAttribute('data-close'))closeModals()})});
 $$('[data-lb]').forEach(function(b){b.addEventListener('click',function(){$('#lbimg').src=b.dataset.lb;$('#lbimg').alt=b.getAttribute('aria-label')||'';$('#lbcap').textContent=b.dataset.cap||'';$('#lb').hidden=false})});
 
