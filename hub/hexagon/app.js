@@ -254,34 +254,21 @@ flow("loop-flow",[["Instagram","展示作品與門市空間"],["預約鑑賞","�
 })();
 
 
-/* ---------- 關鍵字清單（可勾選） ---------- */
+/* ---------- 關鍵字清單 ---------- */
 (function(){
  var D=window.KW||[];if(!$("#kwl-grid"))return;
  $("#kwl-n").textContent=fmt(D.length);
  var order=["求婚情境","婚戒與求婚戒指","鑽石與鑽戒","翡翠與玉","珍珠","台中在地與品牌名","他牌與品牌比較","口碑討論詞","其他"];
  var items=[{label:"全部 "+D.length,g:null}].concat(order.map(function(g){return {label:g+" "+D.filter(function(r){return r[4]===g}).length,g:g}}));
- var sel={},curG=null,q="";
- function rows(){return D.filter(function(r){return(!curG||r[4]===curG)&&(!q||r[0].toLowerCase().indexOf(q)>-1)})}
- function bid(r){return r[2]==null?"出價尚未取得":"頁首出價 NT$ "+r[2].toFixed(2)+" 至 "+r[3].toFixed(2)}
+ var curG=null,q="",mode=0;
+ function rows(){var r=D.filter(function(x){return(!curG||x[4]===curG)&&(!q||x[0].toLowerCase().indexOf(q)>-1)});return r.slice().sort(function(a,b){return mode===0?b[1]-a[1]:((b[3]||0)-(a[3]||0))||b[1]-a[1]})}
  function grid(){
   var rs=rows();
-  $("#kwl-grid").innerHTML=rs.length?rs.map(function(r){return '<button type="button" class="kwb" data-k="'+esc(r[0])+'" aria-pressed="'+(!!sel[r[0]])+'" title="'+esc(bid(r))+'"><span>'+esc(r[0])+'</span><b>'+fmt(r[1])+'</b></button>'}).join(""):'<p class="small">沒有符合的詞。</p>';
- }
- function side(){
-  var ks=Object.keys(sel),tot=ks.reduce(function(s,k){return s+sel[k]},0);
-  $("#kwl-side").innerHTML='<h3>已選 '+ks.length+' 組</h3><div class="kwl-sum">'+(ks.length?'月搜尋量加總 '+fmt(tot):'點選左側的詞加入')+'</div>'+
-   '<ul class="kwl-list">'+ks.map(function(k){return '<li><span>'+esc(k)+'</span><b>'+fmt(sel[k])+'</b><button type="button" class="kwx" data-k="'+esc(k)+'" aria-label="移除 '+esc(k)+'">×</button></li>'}).join("")+'</ul>'+
-   (ks.length?'<div class="kwl-act"><button type="button" class="chip" id="kwl-copy">複製清單</button><button type="button" class="chip" id="kwl-clear">全部清除</button></div><p class="small">加總僅供參考，相近詞的搜尋可能重複計算。</p>':'');
+  $("#kwl-grid").innerHTML=rs.length?rs.map(function(r){return '<div class="kwr"><span class="t">'+esc(r[0])+'</span><b>'+fmt(r[1])+'</b><i>'+(r[3]==null?"尚未取得":r[3].toFixed(2))+'</i></div>'}).join(""):'<p class="small">沒有符合的詞。</p>';
  }
  tabs("kwl-tabs",items,function(it){curG=it.g;grid()});
+ tabs("kwl-sort",[{label:"依搜尋量"},{label:"依最高出價"}],function(it,i){mode=i;grid()});
  $("#kwl-q").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();grid()});
- $("#kwl-grid").addEventListener("click",function(e){var b=e.target.closest(".kwb");if(!b)return;var k=b.dataset.k;if(sel[k]!==undefined){delete sel[k]}else{var r=D.filter(function(x){return x[0]===k})[0];sel[k]=r[1]}b.setAttribute("aria-pressed",String(sel[k]!==undefined));side()});
- $("#kwl-side").addEventListener("click",function(e){
-  var x=e.target.closest(".kwx");if(x){delete sel[x.dataset.k];side();grid();return}
-  if(e.target.id==="kwl-clear"){sel={};side();grid();return}
-  if(e.target.id==="kwl-copy"){var t=Object.keys(sel).map(function(k){return k+"\t"+sel[k]}).join("\n");try{navigator.clipboard.writeText(t);e.target.textContent="已複製"}catch(err){e.target.textContent="請手動選取複製"}}
- });
- side();
 })();
 
 /* ---------- 目錄、資料來源、進度 ---------- */
