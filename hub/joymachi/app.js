@@ -35,18 +35,47 @@ function renderTab(id){
 var tb=$('#tabs8');KW_TABS.forEach(function(t,i){var b=document.createElement('button');b.setAttribute('role','tab');b.dataset.id=t.id;b.textContent=t.name;b.addEventListener('click',function(){renderTab(t.id)});tb.appendChild(b)});
 renderTab('stay');
 
+/* 案例 */
+function renderCase(id){
+  var c=CASES.filter(function(x){return x.id===id})[0],n=c.clicks.length,max=Math.max.apply(null,c.clicks),pk=c.clicks.indexOf(max);
+  var y=+c.start.slice(0,4),m=+c.start.slice(5),lab=[];
+  for(var k=0;k<n;k++){var mm=(m-1+k)%12+1,yy=y+Math.floor((m-1+k)/12);lab.push({y:yy,m:mm})}
+  var sum=function(a){return a.reduce(function(s,v){return s+v},0)},f=function(v){return v.toLocaleString('en-US')};
+  var L=lab[n-1],F=lab[0];
+  $('#ck1').textContent=f(c.clicks[0]);$('#cs1').textContent=F.y+'/'+F.m+' 月點擊（資料起點）';
+  $('#ck2').textContent=f(c.clicks[n-1]);$('#cs2').textContent=L.y+'/'+L.m+' 月點擊';
+  $('#ck3').textContent=f(sum(c.imps));$('#cs3').textContent='期間累計曝光';
+  var h='';c.clicks.forEach(function(v,k){
+    var show=k===0||k===n-1||k===pk,tick=k===0||k===n-1||k%3===0;
+    h+='<div><i'+(k===n-1?' class="hi"':'')+' style="--h:'+(v/max*100)+'%">'+(show?'<em>'+f(v)+'</em>':'')+'</i><span>'+(tick?lab[k].m+'月':'')+'</span></div>'});
+  var cb=$('#cb10');cb.innerHTML=h;
+  cb.setAttribute('aria-label',c.name+'每月點擊：'+F.y+'/'+F.m+' 為 '+c.clicks[0]+'，'+L.y+'/'+L.m+' 為 '+c.clicks[n-1]+'，最高 '+max);
+  $$('i',cb).forEach(function(i){i.style.height='0'});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){$$('i',cb).forEach(function(i){i.style.height=''})})});
+  $('#cc10').textContent='每月點擊，'+F.y+'/'+F.m+' 至 '+L.y+'/'+L.m+'；最高為 '+lab[pk].y+'/'+lab[pk].m+' 月的 '+f(max)+'。';
+  $('#ct10').textContent=c.name;$('#cn10').textContent=c.what+(c.top?' '+c.top:'');
+  $$('#tabs10 button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.id===id)});
+}
+var tb10=$('#tabs10');CASES.forEach(function(c){var b=document.createElement('button');b.setAttribute('role','tab');b.dataset.id=c.id;b.textContent=c.name;b.addEventListener('click',function(){renderCase(c.id)});tb10.appendChild(b)});
+renderCase('dy');
+
 /* 價格表與計算機 */
 var ptb=$('#ptb');PRICE.forEach(function(p,i){var tr=document.createElement('tr');if(i===PRICE.length-1)tr.className='top';
-  tr.innerHTML='<td>'+p.n+'</td><td>'+fmt(p.net)+'</td><td>'+fmt(Math.round(p.net*1.05))+'</td>';ptb.appendChild(tr)});
-var hits=$('#hits');
+  var d=function(v){return v?v:'—'};
+  tr.innerHTML='<td>'+p.label+'</td><td>'+(i?p.tot:'—')+'</td><td>'+(i?p.nb:'—')+'</td><td>'+d(p.core)+'</td><td>'+fmt(p.net)+'</td><td>'+fmt(Math.round(p.net*1.05))+'</td>';ptb.appendChild(tr)});
+var ht=$('#ht'),hn=$('#hn'),hc=$('#hc');
 function calc(){
-  var n=+hits.value,t=PRICE[0];PRICE.forEach(function(p){if(n>=p.min)t=p});
-  $('#hv').textContent=n;$('#ct').textContent=t.label;$('#cn').textContent=fmt(t.net);$('#cg').textContent=fmt(Math.round(t.net*1.05));
-  var nx=PRICE.filter(function(p){return p.min>n})[0];
-  $('#cx').textContent=nx?('再新增 '+(nx.min-n)+' 組，下一級為未稅 '+fmt(nx.net)+'。'):'已達最高級距，下個月多送 1 篇文章。';
-  if(n<5)$('#cx').textContent='未達 5 組，按基礎月費。再新增 '+(5-n)+' 組進入第 1 級。';
+  var t=+ht.value;hn.max=t;if(+hn.value>t)hn.value=t;hc.max=Math.min(10,t);if(+hc.value>hc.max)hc.value=hc.max;
+  var nb=+hn.value,co=+hc.value,cur=PRICE[0];
+  PRICE.forEach(function(p){if(t>=p.tot&&nb>=p.nb&&co>=p.core)cur=p});
+  $('#htv').textContent=t;$('#hpct').textContent=t;$('#hnv').textContent=nb;$('#hcv').textContent=co;
+  $('#ct').textContent=cur.label;$('#cn').textContent=fmt(cur.net);$('#cg').textContent=fmt(Math.round(cur.net*1.05));
+  var nx=PRICE[PRICE.indexOf(cur)+1],cx=$('#cx');
+  if(!nx){cx.textContent='已達最高級距，下個月多送 1 篇文章。'}
+  else{var need=[];if(t<nx.tot)need.push('總達標字再 '+(nx.tot-t)+' 組');if(nb<nx.nb)need.push('非品牌字再 '+(nx.nb-nb)+' 組');if(co<nx.core)need.push('核心字再 '+(nx.core-co)+' 組');
+    cx.textContent='進入「'+nx.label+'」（未稅 '+fmt(nx.net)+'）還差：'+need.join('、')+'。三項要同時符合。'}
 }
-hits.addEventListener('input',calc);calc();
+[ht,hn,hc].forEach(function(e){e.addEventListener('input',calc)});calc();
 
 /* 導覽 */
 var toc=$('#toc'),tl=$('#toclist');
@@ -78,7 +107,7 @@ window.addEventListener('wheel',wheel,{passive:true});
 window.addEventListener('keydown',function(e){
   if(e.key==='Escape'){toc.hidden=true;closeModals();return}
   if(!document.body.classList.contains('paged')||/INPUT|BUTTON/.test(document.activeElement.tagName)&&e.key.indexOf('Arrow')<0&&e.key!==' ')return;
-  if(document.activeElement.id==='hits')return;
+  if(document.activeElement.type==='range')return;
   if(['ArrowRight','ArrowDown','PageDown'].indexOf(e.key)>=0){go(cur+1);e.preventDefault()}
   if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>=0){go(cur-1);e.preventDefault()}
 });
