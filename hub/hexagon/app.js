@@ -41,7 +41,7 @@ function tabs(id,items,render,btn){
 function put(el,html,first){el.innerHTML=html;if(!first){$$(":scope > *",el).forEach(function(c){c.classList.remove("swap");void c.offsetWidth;c.classList.add("swap")})}}
 function abx(h,p,s){return '<div class="ab"><h3>'+h+'</h3><p>'+p+'</p>'+(s?'<p class="small">'+s+'</p>':'')+'</div>'}
 
-/* ---------- 第 3 頁：接力 ---------- */
+/* ---------- 第 4 頁：接力 ---------- */
 var stages=[
  {label:"認識",ig:"看到 Reels、貼文與配戴畫面，對品牌產生好感與好奇，還不一定有明確需求。",gg:"搜尋「新中式翡翠」「五行珠寶」這類概念，尋找靈感與基本認識。",mid:"社群先讓人記住；有概念性內容與文章，才接得住這群好奇的人。"},
  {label:"信任",ig:"回頭翻看過往貼文、精選動態與顧客配戴，判斷品牌是不是真的、值不值得信任。",gg:"搜尋品牌名「珍御珠寶」「hexagon jewelry」，看官網、評論、報導與門市資訊。",mid:"買家會用品牌名再確認一次，官網與商家檔案要經得起這次檢查。"},
@@ -51,7 +51,7 @@ var stages=[
 tabs("stage-track",stages,function(s,i,f){put($("#stage-lane"),'<div><h3>'+ic("camera")+'Instagram 擅長的事</h3><p>'+s.ig+'</p></div><div><h3>'+ic("target")+'Google 搜尋擅長的事</h3><p>'+s.gg+'</p><div class="note">'+s.mid+'</div></div>',f)},
  function(it,i){return '<button role="tab" data-i="'+i+'" aria-selected="'+(i===0)+'"><i>'+(i+1)+'</i>'+it.label+'</button>'});
 
-/* ---------- 第 4 頁：SEO 路徑 ---------- */
+/* ---------- 第 5 頁：SEO 路徑 ---------- */
 function flow(id,arr){$("#"+id).innerHTML=arr.map(function(p,i){return '<div class="node" style="--k:'+i+'"><b>'+(i+1)+'　'+p[0]+'</b><span>'+p[1]+'</span></div>'}).join("")}
 flow("seo-flow",[["買家搜尋","例如「台中婚戒訂製」「翡翠耳骨夾」"],["看見結果","官網頁面、文章、Google 商家與地圖"],["進入頁面","分類頁、系列頁或專欄文章"],["詢問與到店","LINE 諮詢、預約鑑賞、到門市"]]);
 
@@ -67,11 +67,11 @@ var SHOTS={
 };
 function shot(k,q){var o=SHOTS[k];return '<div class="shot"><button type="button" class="shot-b" data-img="'+o.img+'" data-alt="'+esc(o.alt)+'" aria-label="放大查看：'+esc(q)+'"><img src="'+o.img+'" alt="'+esc(o.alt)+'" width="1000" height="1495" loading="lazy"><span class="zoom">點擊放大</span></button><div class="small" style="margin-top:8px">搜尋「'+esc(q)+'」　2026/11/30　無痕視窗</div></div>'}
 var serps=[
- {label:"台中珠寶店",k:"jewelry",see:"最上方是贊助商廣告：大亞鑽石（4.9 星、540 則評論）、亞立詩、法國珠寶品牌 Chaumet 的官方線上商店，往下才是地點商家。",mean:"這個詞的首屏被廣告與大品牌占滿。要被看見，Google 商家檔案與在地頁面是必要的基礎，單靠一般網頁排名不夠。",do:"整理商家檔案、累積評論，並建立門市與在地頁面（第 16 頁）。"},
+ {label:"台中珠寶店",k:"jewelry",see:"最上方是贊助商廣告：大亞鑽石（4.9 星、540 則評論）、亞立詩、法國珠寶品牌 Chaumet 的官方線上商店，往下才是地點商家。",mean:"這個詞的首屏被廣告與大品牌占滿。要被看見，Google 商家檔案與在地頁面是必要的基礎，單靠一般網頁排名不夠。",do:"整理商家檔案、累積評論，並建立門市與在地頁面（第 17 頁）。"},
  {label:"台中婚戒訂製",k:"ring",see:"第一筆是手作婚戒體驗工作室的頁面，接著是贊助商廣告，再往下是婚戒價格指南、款式系列頁等延伸問答。",mean:"買家在這個詞想看的是流程、價格說明與款式。目前呈現的都是內容完整的專頁。",do:"ESSENCE 婚嫁與訂製流程頁，把天數、流程與諮詢方式寫清楚，並搭配相關文章。"},
- {label:"翡翠耳骨夾",k:"ear",see:"排第一的是翡翠專營品牌的耳骨夾分類頁，AI 摘要引用同一品牌與另一家店；下方是商品圖片。",mean:"同品類的分類頁，已經直接被摘要引用。hexagon 有 Finery 耳骨夾，但要先有一個說清楚這個品類的頁面。",do:"建立耳骨夾分類頁與說明，標題、尺寸、材質與配戴方式都寫在頁面上（第 15 頁）。"},
+ {label:"翡翠耳骨夾",k:"ear",see:"排第一的是翡翠專營品牌的耳骨夾分類頁，AI 摘要引用同一品牌與另一家店；下方是商品圖片。",mean:"同品類的分類頁，已經直接被摘要引用。hexagon 有 Finery 耳骨夾，但要先有一個說清楚這個品類的頁面。",do:"建立耳骨夾分類頁與說明，標題、尺寸、材質與配戴方式都寫在頁面上（第 16 頁）。"},
  {label:"新中式翡翠",k:"neo",see:"排第一的是設計師市集 Pinkoi 的賣場，接著 AI 摘要先定義新中式翡翠，再列款式與搭配；下方是其他品牌的穿搭文章。",mean:"這是 hexagon 想主打的概念，但定義權目前在別人手上。工具查不到搜尋量，不代表沒有人在找。",do:"由官方頁面與文章，清楚說明 hexagon 對新中式翡翠的主張，也是社群主軸的延伸。"},
- {label:"五行缺木戴什麼",k:"wood",see:"AI 摘要建議木質飾品與綠色系水晶、玉石；其後是水晶品牌與命理網站的文章。其中有一篇提到翡翠。",mean:"回答這個問題的主要是水晶與命理網站，珠寶品牌缺席。五行是 hexagon 的品牌核心，這裡有空位。",do:"撰寫以翡翠與珍珠為主的解答文章（第 12 頁）。"}
+ {label:"五行缺木戴什麼",k:"wood",see:"AI 摘要建議木質飾品與綠色系水晶、玉石；其後是水晶品牌與命理網站的文章。其中有一篇提到翡翠。",mean:"回答這個問題的主要是水晶與命理網站，珠寶品牌缺席。五行是 hexagon 的品牌核心，這裡有空位。",do:"撰寫以翡翠與珍珠為主的解答文章（第 13 頁）。"}
 ];
 tabs("serp-tabs",serps,function(x,i,f){put($("#serp-panel"),shot(x.k,x.label)+'<div class="serp-t">'+abx("畫面上看到什麼",x.see)+abx("這代表什麼",x.mean)+abx("我們的做法",x.do)+'</div>',f)});
 var ais=[
@@ -83,18 +83,18 @@ var ais=[
 ];
 tabs("ai-tabs",ais,function(x,i,f){put($("#ai-panel"),shot(x.k,x.q||x.label)+'<div class="serp-t">'+abx("它怎麼寫",x.how,x.who)+abx("這代表什麼",x.mean)+'</div>',f)});
 
-/* ---------- 第 7 頁：官網診斷 ---------- */
+/* ---------- 第 8 頁：官網診斷 ---------- */
 var diag=[
  ["首頁標題","no","只有「hexagon jewelry」。搜尋者看不到「珍御珠寶」「台中」「新中式翡翠」，無法判斷這是什麼品牌、在哪裡。","重寫首頁標題，帶出品牌中文名、品類與台中；分類頁與商品頁依同一格式設定。"],
  ["說明文字","no","首頁未設定說明文字，分享預覽的描述只有「hexagon」。搜尋結果的摘要由系統隨機擷取。","為首頁與主要分類頁寫簡短說明：天然材質、工藝亮點、私人訂製與門市資訊。"],
  ["店家與商品標記","no","首頁原始碼未見店家與商品的結構化資料，Google 較難直接讀懂門市地址、營業時間與商品價格。","加入店家與商品資訊標記，屬於一次性設定。"],
- ["搜尋能見度","no","Ahrefs 顯示自然搜尋關鍵字 0。年中曾有 2 個英文詞進前 10（halo engagement ring、white gold chain，搜尋量 10 與 0），現已掉出。","以第 8 頁的中文搜尋詞重新建立頁面與文章，不依賴這 2 個英文詞。"],
+ ["搜尋能見度","no","Ahrefs 顯示自然搜尋關鍵字 0。年中曾有 2 個英文詞進前 10（halo engagement ring、white gold chain，搜尋量 10 與 0），現已掉出。","以第 9 頁的中文搜尋詞重新建立頁面與文章，不依賴這 2 個英文詞。"],
  ["外部連結","no","1,176 筆連結資料全是英文頁面，主要是 SEO 連結買賣與目錄頁，未見台灣媒體、設計師平台或珠寶相關網站。","不新增這類連結；以媒體專訪、創作者合作、商家檔案與評論累積真實提及。"],
  ["已具備的基礎","ok","官網已設定繁體中文與英文的語系對應，並有自動更新的網站地圖。","維持現狀，新增內容時沿用同一結構。"]
 ];
 $("#diag").innerHTML=diag.map(function(d,i){return '<div class="drow" style="--k:'+i+'"><b><span class="dot '+d[1]+'"></span>'+d[0]+'</b><p><span class="k">現況</span>'+d[2]+'</p><p><span class="k">建議</span>'+d[3]+'</p></div>'}).join("");
 
-/* ---------- 第 8 頁：關鍵字長條 ---------- */
+/* ---------- 第 9 頁：關鍵字長條 ---------- */
 var kwAll=[
  ["翡翠",9900,"5.68 至 50.74","c2"],["翡翠手鐲",1900,"5.12 至 52.70","c2"],["帝王綠",1000,"6.68 至 34.32","c2"],["翡翠戒指",590,"3.10 至 31.62","c2"],["翡翠等級",590,"1.74 至 25.31","c2"],["翡翠項鍊",480,"2.18 至 25.48","c2"],["翡翠價格",390,"4.18 至 17.58","c2"],["翡翠耳環",260,"3.10 至 27.22","c2"],["翡翠耳環款式",90,"2.33 至 25.29","c2"],
  ["鑽石",12100,"16.26 至 60.18","c1"],["鑽戒",4400,"27.52 至 87.15","c1"],["鑽石價格",2400,"11.96 至 48.07","c1"],["鑽石項鍊",1600,"16.17 至 47.17","c1"],["鑽石等級",1300,"5.08 至 39.01","c1"],["鑽戒價格",1000,"19.30 至 63.02","c1"],["鑽石戒指",1000,"21.32 至 62.64","c1"],["鑽石耳環",880,"16.17 至 39.93","c1"],["鑽戒品牌",590,"34.13 至 126.27","c1"],["鑽戒推薦",320,"37.14 至 149.46","c1"],
@@ -106,7 +106,7 @@ tabs("kw-tabs",kwF,function(f2){
  $("#kw-bars").innerHTML='<div class="krow head"><span>搜尋詞</span><span>長條以本分頁最高值為滿格</span><span style="text-align:right">月搜尋量</span><span style="text-align:right">頁首出價 NT$</span></div>'+rows.map(function(r){return '<div class="krow"><span class="t">'+esc(r[0])+'</span><span class="bar"><i class="'+r[3]+'" style="--w:'+(r[1]/mx*100)+'%"></i></span><span class="v">'+fmt(r[1])+'</span><span class="b">'+r[2]+'</span></div>'}).join("");
 });
 
-/* ---------- 第 12 頁：文章線框 ---------- */
+/* ---------- 第 13 頁：文章線框 ---------- */
 var wfItems=[
  {n:1,h:"標題直接對應搜尋問題",l:["標題方向：五行缺木，可以戴什麼？翡翠與日常配戴的選擇","把買家真正輸入的字放進標題","同一篇只回答一個主要問題"]},
  {n:2,h:"第一段先給答案",l:["兩三句話直接回答，不先講品牌故事","讀者與 AI 摘要都能立刻擷取","語氣平實，不做功效保證"]},
@@ -129,7 +129,7 @@ var wfItems=[
  show(0);
 })();
 
-/* ---------- 第 13 頁：折線圖 ---------- */
+/* ---------- 第 14 頁：折線圖 ---------- */
 var ng=[["2025/12",35,0,381.5],["2026/1",5610,22,38682.4],["2026/2",4505,38,28722.8],["2026/3",3339,65,21905.7],["2026/4",4685,83,34962.9],["2026/5",6363,141,52195.6],["2026/6",7522,181,56651.4],["2026/7",9124,304,61695.3],["2026/8",11526,323,78198],["2026/9",7756,227,52103.5],["2026/10",9365,245,63162.4],["2026/11",7019,179,48498.2]];
 var ngTot=ng.reduce(function(a,r){return [a[0]+r[1],a[1]+r[2]]},[0,0]);
 (function(){
@@ -161,7 +161,7 @@ var ngTot=ng.reduce(function(a,r){return [a[0]+r[1],a[1]+r[2]]},[0,0]);
  pick(10);
 })();
 
-/* ---------- 第 14 頁：逐篇文章 ---------- */
+/* ---------- 第 15 頁：逐篇文章 ---------- */
 var cases=[
  {label:"NG金工育所（嘉義，金工與戒指）",strip:[[fmt(ngTot[0]),"網站曝光合計","2025/12 至 2026/11"],[fmt(ngTot[1]),"網站點擊合計","同期間"],["7","篇文章","2025/10 起陸續上線"],["5.8","「嘉義金工」文章排名","平均排名，累計 548 次點擊"]],
   rows:[
@@ -192,7 +192,7 @@ tabs("ab-tabs",cases,function(c,i,f){
  show(0);
 });
 
-/* ---------- 第 17 頁：AI 引用示意 ---------- */
+/* ---------- 第 18 頁：AI 引用示意 ---------- */
 var geo=[
  {h:"一句話定義",l:["每個核心頁，第一句就說清楚這是什麼，例如「什麼是新中式翡翠」「什麼是五行命定珠寶」","一句話定義，後面接條列說明","語氣平實，不用空泛的形容詞"]},
  {h:"條列規格",l:["材質、珍珠尺寸、鑲嵌金屬","適合的場合與搭配","用表格呈現系列比較，方便被整理引用"]},
@@ -243,12 +243,12 @@ function closeLb(){if(lb.hidden)return;lb.hidden=true;lbImg.removeAttribute("src
 document.addEventListener("click",function(e){var b=e.target.closest(".shot-b");if(b){openLb(b);return}if(!lb.hidden&&(e.target===lb||e.target.closest("#lb-x")||e.target.classList.contains("lb-body")))closeLb()});
 
 
-/* ---------- 第 14–16 頁：在地與 Google 商家 ---------- */
+/* ---------- 第 15–17 頁：在地與 Google 商家 ---------- */
 flow("map-flow",[["搜尋","例如「台中珠寶店」「南屯珠寶」「台中婚戒訂製」"],["看地圖前幾名","星等、評論數與店名"],["點進商家檔案","相片、評論、服務說明、營業時間"],["聯絡或到店","路線、電話、官網與 LINE 諮詢"]]);
 flow("loop-flow",[["Instagram","展示作品與門市空間"],["預約鑑賞","個人檔案連結，LINE 專人回覆"],["到店體驗","試戴、看實物、與專人討論"],["留下評論與相片","Google 評論與實戴照"],["下一位搜尋者","在地圖看見評價，更放心聯絡"]]);
 (function(){
  var rows=[["大亞鑽石",540,"4.9 星","#2b3a27"],["MODE YANG",201,"5.0 星","#2b3a27"],["hexagon",43,"4.9 星","#a97f4f"]];
- $("#rv-bars").innerHTML='<div class="krow head"><span>商家</span><span></span><span style="text-align:right">評論數</span><span style="text-align:right">星等</span></div>'+rows.map(function(r){return '<div class="krow"><span class="t">'+esc(r[0])+'</span><span class="bar"><i style="--w:'+(r[1]/540*100)+'%;background:'+r[3]+'"></i></span><span class="v">'+r[1]+'</span><span class="b">'+r[2]+'</span></div>'}).join("")+'<p class="small" style="margin-top:10px">大亞鑽石、MODE YANG 的數字取自第 5、6 頁搜尋畫面；hexagon 為 Google 地圖商家檔案。</p>';
+ $("#rv-bars").innerHTML='<div class="krow head"><span>商家</span><span></span><span style="text-align:right">評論數</span><span style="text-align:right">星等</span></div>'+rows.map(function(r){return '<div class="krow"><span class="t">'+esc(r[0])+'</span><span class="bar"><i style="--w:'+(r[1]/540*100)+'%;background:'+r[3]+'"></i></span><span class="v">'+r[1]+'</span><span class="b">'+r[2]+'</span></div>'}).join("")+'<p class="small" style="margin-top:10px">大亞鑽石、MODE YANG 的數字取自第 6、7 頁搜尋畫面；hexagon 為 Google 地圖商家檔案。</p>';
 })();
 
 
@@ -272,15 +272,15 @@ flow("loop-flow",[["Instagram","展示作品與門市空間"],["預約鑑賞","�
 /* ---------- 目錄、資料來源、進度 ---------- */
 var slides=$$(".slide"),N=slides.length,cur=0;
 var sources=[
- ["Google 搜尋畫面截圖","2026/11/30 於無痕視窗搜尋，地區顯示台中西區：台中珠寶店、台中婚戒訂製、翡翠耳骨夾、新中式翡翠、五行缺木戴什麼；另有 AI 模式：訂製珠寶（追問翡翠）、台中鑽戒。搜尋結果隨時間、地點與設定變動，僅代表該次查詢。對應第 5、6、8、12、16 頁。"],
- ["Google 地圖商家檔案（Hexagon Jewelry 珍御珠寶）","2026/11/30 查閱；評分 4.9、43 則評論、主類別珠寶商、相片分類、評論常見主題、業主回覆。對應第 16、17、18 頁。大亞鑽石與 MODE YANG 的評論數見搜尋畫面截圖。"],
- ["Ahrefs（hexagon-jewelry.com）","2026/11/30 匯出，地區台灣：網域概覽、自然搜尋關鍵字（含年中曾收錄的 2 個英文詞）、反向連結清單 1,176 筆。為工具估算，不等於 Google 實際畫面。對應第 7 頁。"],
- ["Instagram @hexagon.official 公開個人檔案","2026/11/30 查閱；粉絲 2,800 位、簡介、精選動態分類、公開格線畫面。對應第 2、20 頁。"],
- ["hexagon-jewelry.com 官網","2026/11/30 查閱；系列與商品名稱、門市地址、營業時間、電話、LINE 入口、官方圖示與標誌。首頁標題、說明文字、結構化資料、語系對應與網站地圖，檢視自首頁原始碼。對應第 2、7、15、24 頁。"],
- ["Google Ads 關鍵字研究（Keyword Planner）","2026/11/30 於營運中控台查詢兩次，地區台灣、繁體中文、幣別新台幣；第二次以「翡翠」「鑽石」「翡翠飾品」為種子，取得 300 組相關詞；月搜尋量為平均值，頁首出價為廣告歷史參考，非 SEO 費用或保證成本。對應第 8、10、11 頁。"],
- ["自有客戶案例","NG金工育所（chiayi-next-georg.com）與聖寶華香品（shengbaohua.co）：內部成效試算表「抓成效」，來源為 Google Search Console 彙整。NG金工育所為 2025/12 至 2026/11 逐月與逐篇數據（11 月未完整，資料更新至 2026/11/30）；聖寶華香品為 6 篇文章（自 2026/8/27 起，資料更新至 2026/11/21）。對應第 13、14 頁。"],
- ["品牌調查資料（NotebookLM 整理）","品牌創立年份 2005、私人訂製工作天數、專欄方向。對應第 2、9、22 頁。"],
- ["示意內容","第 4 頁路徑、第 9、12、15、19 頁的文章與頁面架構、第 22 頁內容架構為示意，不代表已發布或已取得數據。"],
+ ["Google 搜尋畫面截圖","2026/11/30 於無痕視窗搜尋，地區顯示台中西區：台中珠寶店、台中婚戒訂製、翡翠耳骨夾、新中式翡翠、五行缺木戴什麼；另有 AI 模式：訂製珠寶（追問翡翠）、台中鑽戒。搜尋結果隨時間、地點與設定變動，僅代表該次查詢。對應第 6、7、9、13、17 頁。"],
+ ["Google 地圖商家檔案（Hexagon Jewelry 珍御珠寶）","2026/11/30 查閱；評分 4.9、43 則評論、主類別珠寶商、相片分類、評論常見主題、業主回覆。對應第 17、18、19 頁。大亞鑽石與 MODE YANG 的評論數見搜尋畫面截圖。"],
+ ["Ahrefs（hexagon-jewelry.com）","2026/11/30 匯出，地區台灣：網域概覽、自然搜尋關鍵字（含年中曾收錄的 2 個英文詞）、反向連結清單 1,176 筆。為工具估算，不等於 Google 實際畫面。對應第 8 頁。"],
+ ["Instagram @hexagon.official 公開個人檔案","2026/11/30 查閱；粉絲 2,800 位、簡介、精選動態分類、公開格線畫面。對應第 2、21 頁。"],
+ ["hexagon-jewelry.com 官網","2026/11/30 查閱；系列與商品名稱、門市地址、營業時間、電話、LINE 入口、官方圖示與標誌。首頁標題、說明文字、結構化資料、語系對應與網站地圖，檢視自首頁原始碼。對應第 2、8、16、25 頁。"],
+ ["Google Ads 關鍵字研究（Keyword Planner）","2026/11/30 於營運中控台查詢兩次，地區台灣、繁體中文、幣別新台幣；第二次以「翡翠」「鑽石」「翡翠飾品」為種子，取得 300 組相關詞；月搜尋量為平均值，頁首出價為廣告歷史參考，非 SEO 費用或保證成本。對應第 9、11、12 頁。"],
+ ["自有客戶案例","NG金工育所（chiayi-next-georg.com）與聖寶華香品（shengbaohua.co）：內部成效試算表「抓成效」，來源為 Google Search Console 彙整。NG金工育所為 2025/12 至 2026/11 逐月與逐篇數據（11 月未完整，資料更新至 2026/11/30）；聖寶華香品為 6 篇文章（自 2026/8/27 起，資料更新至 2026/11/21）。對應第 14、15 頁。"],
+ ["品牌調查資料（NotebookLM 整理）","品牌創立年份 2005、私人訂製工作天數、專欄方向。對應第 2、10、23 頁。"],
+ ["示意內容","第 5 頁路徑、第 10、13、16、20 頁的文章與頁面架構、第 23 頁內容架構為示意，不代表已發布或已取得數據。"],
  ["尚未取得","Instagram 後台洞察、Google Search Console 與商家檔案數據，授權後取得。"]
 ];
 $("#menu-toc").innerHTML=slides.map(function(s,i){return '<button class="toc-i" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(s.dataset.title)+'</span></button>'}).join("");
@@ -310,7 +310,7 @@ function isDeck(){return desk.matches}
 function go(i){
   i=Math.max(0,Math.min(N-1,i));
   if(isDeck()){
-    slides.forEach(function(s,k){s.classList.toggle("active",k===i);if(k===i){s.classList.add("in");s.scrollTop=0}});
+    slides.forEach(function(s,k){s.classList.toggle("active",k===i);if(k===i){s.classList.remove("in");s.scrollTop=0;void s.offsetWidth;s.classList.add("in");countUp(s)}else{s.classList.remove("in")}});
     cur=i;progress(i);
     try{history.replaceState(null,"","#s"+(i+1))}catch(e){}
   }else{
@@ -319,9 +319,26 @@ function go(i){
 }
 function mode(){
   document.body.classList.toggle("deck",isDeck());
-  if(isDeck()){go(cur)}else{slides.forEach(function(s){s.classList.remove("active")});onScroll()}
+  if(isDeck()){go(cur)}else{slides.forEach(function(s){s.classList.remove("active");s.classList.add("in")});onScroll()}
 }
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.12});
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function countUp(s){
+  if(RM)return;
+  $$(".big",s).forEach(function(b){
+    var t=b.firstChild;if(!t||t.nodeType!==3)return;
+    if(!b._o)b._o=t.nodeValue;
+    var m=b._o.match(/^([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;
+    var raw=m[1],n=parseFloat(raw.replace(/,/g,"")),dec=(raw.split(".")[1]||"").length,comma=raw.indexOf(",")>-1;
+    if(n<10&&dec===0&&n!==0&&false)return;
+    var t0=null;
+    function fmtv(v){var s2=v.toFixed(dec);return comma?Number(s2).toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec}):s2}
+    function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-p,3);t.nodeValue=fmtv(n*e)+m[2];if(p<1)requestAnimationFrame(step);else t.nodeValue=b._o}
+    t.nodeValue=fmtv(0)+m[2];requestAnimationFrame(step);
+  });
+}
+/* 自動錯開出現順序 */
+slides.forEach(function(s){var k=0;$$(".rv",s).forEach(function(e){if(!e.style.getPropertyValue("--d")){e.style.setProperty("--d",(k*.07).toFixed(2)+"s")}k++})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!isDeck()){if(!e.target.classList.contains("in")){e.target.classList.add("in");countUp(e.target)}}})},{threshold:.12});
 slides.forEach(function(s){io.observe(s)});
 function onScroll(){
   if(isDeck())return;
