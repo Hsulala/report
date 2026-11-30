@@ -59,23 +59,9 @@ function renderCase(id){
 var tb10=$('#tabs10');CASES.forEach(function(c){var b=document.createElement('button');b.setAttribute('role','tab');b.dataset.id=c.id;b.textContent=c.name;b.addEventListener('click',function(){renderCase(c.id)});tb10.appendChild(b)});
 renderCase('dy');
 
-/* 價格表與計算機 */
-var ptb=$('#ptb');PRICE.forEach(function(p,i){var tr=document.createElement('tr');if(i===PRICE.length-1)tr.className='top';
-  var d=function(v){return v?v:'—'};
-  tr.innerHTML='<td>'+p.label+'</td><td>'+(i?p.tot:'—')+'</td><td>'+(i?p.nb:'—')+'</td><td>'+d(p.core)+'</td><td>'+fmt(p.net)+'</td><td>'+fmt(Math.round(p.net*1.05))+'</td>';ptb.appendChild(tr)});
-var ht=$('#ht'),hn=$('#hn'),hc=$('#hc');
-function calc(){
-  var t=+ht.value;hn.max=t;if(+hn.value>t)hn.value=t;hc.max=Math.min(10,t);if(+hc.value>hc.max)hc.value=hc.max;
-  var nb=+hn.value,co=+hc.value,cur=PRICE[0];
-  PRICE.forEach(function(p){if(t>=p.tot&&nb>=p.nb&&co>=p.core)cur=p});
-  $('#htv').textContent=t;$('#hpct').textContent=t;$('#hnv').textContent=nb;$('#hcv').textContent=co;
-  $('#ct').textContent=cur.label;$('#cn').textContent=fmt(cur.net);$('#cg').textContent=fmt(Math.round(cur.net*1.05));
-  var nx=PRICE[PRICE.indexOf(cur)+1],cx=$('#cx');
-  if(!nx){cx.textContent='已達最高級距，下個月多送 1 篇文章。'}
-  else{var need=[];if(t<nx.tot)need.push('總達標字再 '+(nx.tot-t)+' 組');if(nb<nx.nb)need.push('非品牌字再 '+(nx.nb-nb)+' 組');if(co<nx.core)need.push('核心字再 '+(nx.core-co)+' 組');
-    cx.textContent='進入「'+nx.label+'」（未稅 '+fmt(nx.net)+'）還差：'+need.join('、')+'。三項要同時符合。'}
-}
-[ht,hn,hc].forEach(function(e){e.addEventListener('input',calc)});calc();
+/* 月付級距 */
+var tr=$('.tiers');PRICE.forEach(function(p,k){var d=document.createElement('div');d.setAttribute('role','listitem');if(k===PRICE.length-1)d.className='top';
+  d.innerHTML='<span>'+(k?'達標 '+p.pct:'基礎')+'</span><b>'+fmt(Math.round(p.net*1.05))+'</b>';tr.appendChild(d)});
 
 /* 導覽 */
 var toc=$('#toc'),tl=$('#toclist');
