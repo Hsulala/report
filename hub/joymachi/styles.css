@@ -341,3 +341,10 @@ body.paged .slide.on .cb i,body.scroll .rv.in .cb i{height:calc(var(--h)*.8)}
   .price th small{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){.cb i{height:calc(var(--h)*.8)!important}}
+
+.plans{max-width:860px}
+.plan{background:var(--white);border-radius:var(--r);padding:26px 30px;box-shadow:var(--sh)}
+.plan .pp{display:block;font-size:36px;color:var(--navy);line-height:1.2;margin-top:4px}
+.plan .pm{color:var(--mute);margin:4px 0 14px}
+.plan li{position:relative;padding-left:20px;margin:6px 0}
+.plan li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--red)}
