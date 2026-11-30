@@ -132,34 +132,41 @@ var wfItems=[
 /* ---------- 第 14 頁：折線圖 ---------- */
 var ng=[["2025/12",35,0,381.5],["2026/1",5610,22,38682.4],["2026/2",4505,38,28722.8],["2026/3",3339,65,21905.7],["2026/4",4685,83,34962.9],["2026/5",6363,141,52195.6],["2026/6",7522,181,56651.4],["2026/7",9124,304,61695.3],["2026/8",11526,323,78198],["2026/9",7756,227,52103.5],["2026/10",9365,245,63162.4],["2026/11",7019,179,48498.2]];
 var ngTot=ng.reduce(function(a,r){return [a[0]+r[1],a[1]+r[2]]},[0,0]);
-(function(){
- var box=$("#ng-chart");if(!box)return;
- var W=720,H=320,ml=54,mr=46,mt=22,mb=36,pw=W-ml-mr,ph=H-mt-mb,n=ng.length;
+function mkChart(P,ng,cfg){
+ var box=$("#"+P+"-chart");if(!box)return;
+ var W=720,H=320,ml=54,mr=46,mt=22,mb=36,pw=W-ml-mr,ph=H-mt-mb,n=ng.length,LM=cfg.lmax,RM2=cfg.rmax;
  function x(i){return ml+i*pw/(n-1)}
- function yl(v){return mt+ph*(1-v/12000)}
- function yr(v){return mt+ph*(1-v/400)}
- var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="NG金工育所 2025 年 12 月至 2026 年 11 月網站曝光量與點擊數折線圖">';
- for(var t=0;t<=4;t++){var yy=mt+ph*t/4;s+='<line class="gl" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+yy+'" y2="'+yy+'"/><text class="ax" x="'+(ml-8)+'" y="'+(yy+4)+'" text-anchor="end">'+fmt(12000-t*3000)+'</text><text class="ax" x="'+(W-mr+8)+'" y="'+(yy+4)+'">'+(400-t*100)+'</text>'}
+ function yl(v){return mt+ph*(1-v/LM)}
+ function yr(v){return mt+ph*(1-v/RM2)}
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+cfg.aria+'">';
+ for(var t=0;t<=4;t++){var yy=mt+ph*t/4;s+='<line class="gl" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+yy+'" y2="'+yy+'"/><text class="ax" x="'+(ml-8)+'" y="'+(yy+4)+'" text-anchor="end">'+fmt(LM-t*LM/4)+'</text><text class="ax" x="'+(W-mr+8)+'" y="'+(yy+4)+'">'+(RM2-t*RM2/4)+'</text>'}
  s+='<text class="ax" x="'+ml+'" y="12" text-anchor="end">曝光</text><text class="ax" x="'+(W-mr)+'" y="12">點擊</text>';
- ng.forEach(function(r,i){s+='<text class="ax" x="'+x(i)+'" y="'+(H-14)+'" text-anchor="middle">'+(i===0||i===1?r[0]:r[0].split("/")[1]+"月")+'</text>'});
+ ng.forEach(function(r,i){s+='<text class="ax" x="'+x(i)+'" y="'+(H-14)+'" text-anchor="middle">'+cfg.tick(r,i)+'</text>'});
  var pl=ng.map(function(r,i){return (i?"L":"M")+x(i).toFixed(1)+" "+yl(r[1]).toFixed(1)}).join(" ");
  var pr=ng.map(function(r,i){return (i?"L":"M")+x(i).toFixed(1)+" "+yr(r[2]).toFixed(1)}).join(" ");
  s+='<path class="ar" d="'+pl+' L'+x(n-1)+' '+(mt+ph)+' L'+x(0)+' '+(mt+ph)+' Z"/>';
- s+='<line class="sel" id="ng-sel" x1="0" x2="0" y1="'+mt+'" y2="'+(mt+ph)+'"/>';
+ s+='<line class="sel" id="'+P+'-sel" x1="0" x2="0" y1="'+mt+'" y2="'+(mt+ph)+'"/>';
  s+='<path class="l1 draw" pathLength="1" d="'+pl+'"/><path class="l2 draw" pathLength="1" d="'+pr+'"/>';
  ng.forEach(function(r,i){var hollow=(i===n-1);s+='<circle class="pt1" cx="'+x(i)+'" cy="'+yl(r[1])+'" r="3.4" '+(hollow?'style="fill:#fff;stroke:var(--green);stroke-width:2"':'')+'/><circle class="pt2" cx="'+x(i)+'" cy="'+yr(r[2])+'" r="3.4" '+(hollow?'style="fill:#fff;stroke:var(--gold);stroke-width:2"':'')+'/>'});
- s+='<rect id="ng-hit" x="'+ml+'" y="'+mt+'" width="'+pw+'" height="'+ph+'" fill="transparent" style="cursor:pointer"/></svg>';
+ s+='<rect id="'+P+'-hit" x="'+ml+'" y="'+mt+'" width="'+pw+'" height="'+ph+'" fill="transparent" style="cursor:pointer"/></svg>';
  box.innerHTML=s;
- $("#ng-months").innerHTML=ng.map(function(r,i){return '<button class="chip" data-i="'+i+'" aria-pressed="false">'+r[0]+(i===n-1?"（未完整）":"")+'</button>'}).join("");
+ $("#"+P+"-months").innerHTML=ng.map(function(r,i){return '<button class="chip" data-i="'+i+'" aria-pressed="false">'+cfg.chip(r,i)+(i===n-1?"（未完整）":"")+'</button>'}).join("");
  function pick(i){
-  var r=ng[i];$$("#ng-months .chip").forEach(function(b){b.setAttribute("aria-selected",String(+b.dataset.i===i))});
-  var sel=$("#ng-sel");sel.setAttribute("x1",x(i));sel.setAttribute("x2",x(i));
-  $("#ng-read").innerHTML='<div><b>'+fmt(r[1])+'</b><span>'+r[0]+' 曝光量</span></div><div><b>'+fmt(r[2])+'</b><span>點擊數</span></div><div><b>'+(r[1]?(r[2]/r[1]*100).toFixed(1):"0.0")+'%</b><span>點擊率</span></div><div><b>'+(r[1]?(r[3]/r[1]).toFixed(1):"-")+'</b><span>平均排名（依曝光加權）</span></div>';
+  var r=ng[i];$$("#"+P+"-months .chip").forEach(function(b){b.setAttribute("aria-selected",String(+b.dataset.i===i))});
+  var sel=$("#"+P+"-sel");sel.setAttribute("x1",x(i));sel.setAttribute("x2",x(i));
+  $("#"+P+"-read").innerHTML='<div><b>'+fmt(r[1])+'</b><span>'+cfg.chip(r,i)+' '+cfg.unit+'曝光量</span></div><div><b>'+fmt(r[2])+'</b><span>點擊數</span></div><div><b>'+(r[1]?(r[2]/r[1]*100).toFixed(1):"0.0")+'%</b><span>點擊率</span></div>'+(r[3]==null?'':'<div><b>'+(r[1]?(r[3]/r[1]).toFixed(1):"-")+'</b><span>平均排名（依曝光加權）</span></div>');
  }
- $("#ng-months").addEventListener("click",function(e){var b=e.target.closest(".chip");if(b)pick(+b.dataset.i)});
- $("#ng-hit").addEventListener("click",function(e){var rc=this.getBoundingClientRect();var px=(e.clientX-rc.left)/rc.width*pw;pick(Math.max(0,Math.min(n-1,Math.round(px/(pw/(n-1))))))});
- pick(10);
-})();
+ $("#"+P+"-months").addEventListener("click",function(e){var b=e.target.closest(".chip");if(b)pick(+b.dataset.i)});
+ $("#"+P+"-hit").addEventListener("click",function(e){var rc=this.getBoundingClientRect();var px=(e.clientX-rc.left)/rc.width*pw;pick(Math.max(0,Math.min(n-1,Math.round(px/(pw/(n-1))))))});
+ pick(cfg.def);
+}
+mkChart("ng",ng,{lmax:12000,rmax:400,def:10,unit:"",aria:"NG金工育所 2025 年 12 月至 2026 年 11 月網站曝光量與點擊數折線圖",tick:function(r,i){return i===0||i===1?r[0]:r[0].split("/")[1]+"月"},chip:function(r){return r[0]}});
+var csLead=["NG金工育所是嘉義的金工手作與戒指製作工作室，和珠寶訂製的主題相近。我們從 2025 年 10 月起為它製作文章，下圖是整個網站的 Google 曝光與點擊。","聖寶華香品賣沉香與檀香，和珠寶一樣是高單價、買家要先了解的商品。我們從 2026 年 8 月 27 日起為它製作文章，下圖是 6 篇文章每週的曝光與點擊。"];
+tabs("cs-tabs",[{label:"NG金工育所（嘉義，金工與戒指）"},{label:"聖寶華香品（沉香檀香）"}],function(it,i){$("#cs-ng").hidden=i!==0;$("#cs-sb").hidden=i!==1;$("#cs-lead").textContent=csLead[i]});
+/* 聖寶華：Search Console 逐週（歷史封存，文章網址合計，週一起算）；11/23 週僅到 11/25 */
+var sb=[["10/12",3483,25,null],["10/19",5524,69,null],["10/26",7749,112,null],["11/2",7346,84,null],["11/9",10050,137,null],["11/16",11768,205,null],["11/23",4940,80,null]];
+mkChart("sb",sb,{lmax:12000,rmax:240,def:5,unit:"當週",aria:"聖寶華香品 2026 年 10 月 12 日起每週文章曝光量與點擊數折線圖",tick:function(r){return r[0]},chip:function(r){return r[0]+" 起"}});
+
 
 /* ---------- 第 15 頁：逐篇文章 ---------- */
 var cases=[

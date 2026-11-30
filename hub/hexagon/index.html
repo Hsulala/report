@@ -7,7 +7,7 @@
 <title>hexagon 珍御珠寶｜SEO 與社群品牌成長提案</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <main id="deck">
@@ -184,12 +184,13 @@
  </div>
 </section>
 
-<section class="slide" id="s14" data-title="案例：NG金工育所">
+<section class="slide" id="s14" data-title="案例：成效走勢">
  <div class="wrap">
   <div class="kicker rv">04 SEO 搜尋布局</div>
-  <h2 class="rv">案例：金工手作工作室，曝光與點擊逐月累積</h2>
-  <p class="lead rv">NG金工育所是嘉義的金工手作與戒指製作工作室，和珠寶訂製的主題相近。我們從 2025 年 10 月起為它製作文章，下圖是整個網站的 Google 曝光與點擊。</p>
-  <div class="split rv" style="--d:.1s">
+  <h2 class="rv">案例：同類高單價內容，曝光與點擊逐步累積</h2>
+  <p class="lead rv" id="cs-lead">NG金工育所是嘉義的金工手作與戒指製作工作室，和珠寶訂製的主題相近。我們從 2025 年 10 月起為它製作文章，下圖是整個網站的 Google 曝光與點擊。</p>
+  <div class="tabs rv" role="tablist" id="cs-tabs" style="--d:.08s"></div>
+  <div class="split rv" id="cs-ng">
    <div>
     <div class="cl"><span style="--c:var(--green)">曝光量（左軸）</span><span style="--c:var(--gold)">點擊數（右軸）</span></div>
     <div class="chart" id="ng-chart"></div>
@@ -204,7 +205,21 @@
    </div>
   </div>
  </div>
-</section>
+<div class="split rv" id="cs-sb" hidden>
+   <div>
+    <div class="cl"><span style="--c:var(--green)">每週曝光量（左軸）</span><span style="--c:var(--gold)">每週點擊數（右軸）</span></div>
+    <div class="chart" id="sb-chart"></div>
+    <div class="months" id="sb-months"></div>
+    <div class="readout" id="sb-read"></div>
+   </div>
+   <div>
+    <div class="ab"><h3>每週曝光增加到 3 倍以上</h3><p>10 月 12 日起的一週，6 篇文章合計 3,483 次曝光、25 次點擊；到 11 月 16 日起的一週，增加到 11,768 次曝光、205 次點擊。</p></div>
+    <div class="ab"><h3>點擊比曝光長得更快</h3><p>同期間曝光約 3.4 倍，點擊約 8 倍，點擊率從 0.7% 提高到 1.7%。新文章先被看見，再逐步被點進去。</p></div>
+    <div class="ab"><h3>同樣是高單價、要先了解的商品</h3><p>沉香、檀香買家會先查種類、等級與真假，再決定買誰家。這和翡翠、鑽石的購買過程相近。</p></div>
+    <p class="small">資料：Google Search Console 彙整，6 篇文章網址合計，每週自週一起算。8 月 27 日首發至 10 月 11 日之間沒有逐週資料，因此圖從 10 月 12 日起；最後一週資料只到 11 月 25 日。</p>
+   </div>
+  </div>
+ </section>
 
 <section class="slide tint" id="s15" data-title="案例：逐篇文章">
  <div class="wrap">
@@ -396,6 +411,6 @@
 </div>
 
 <script src="kw-data.js?v=1"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

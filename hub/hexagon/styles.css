@@ -305,3 +305,5 @@ body.deck .slide.active{transform:none}
 .strip>div:hover,.hubs>div:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(43,58,39,.12)}
 .big{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.tri-n,.tri-a{opacity:1!important;transform:none!important;transition:none!important}.tri-a::before{transform:none!important}.tri-a::after{opacity:1!important}.cover-logo img,.slide.cover,.slide.in .tri-back::before{animation:none}body.deck .slide{transform:none}}
+
+.split[hidden]{display:none}
