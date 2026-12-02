@@ -28,7 +28,7 @@ function renderTab(id){
   if(t.rows.length){
     var max=Math.max.apply(null,t.rows.map(function(r){return r[1]}));
     h+='<div class="kwhead"><span>搜尋詞</span><span>每月搜尋</span><span></span></div>';
-    t.rows.forEach(function(r){h+='<div class="kwrow"><span>'+r[0]+'<small class="kwbid">'+(r[2]==null?'頁首廣告出價 Google Ads 未回傳':'頁首廣告出價 NT$'+r[2]+' 至 NT$'+r[3])+'</small></span><i style="--w:'+(r[1]/max*100)+'%"></i><em>'+r[1].toLocaleString('en-US')+'</em></div>'});
+    t.rows.forEach(function(r){h+='<div class="kwrow"><span>'+r[0]+'<small class="kwbid">'+(r[2]==null?'頁首廣告出價 Google Ads 未回傳':'頁首廣告出價 NT$'+Number(r[2]).toFixed(2)+' 至 NT$'+Number(r[3]).toFixed(2))+'</small></span><i style="--w:'+(r[1]/max*100)+'%"></i><em>'+r[1].toLocaleString('en-US')+'</em></div>'});
   }else{h+='<p class="note" style="margin-top:0">搜尋量尚未查詢。簽約後以 Google Ads 補查，再決定是否投入。</p>'}
   h+='</div><div class="arts"><h4>可以先寫的文章</h4><ul>'+t.arts.map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul></div>';
   var p=$('#panel8');p.innerHTML=h;$('.intent',p).textContent=t.intent;
