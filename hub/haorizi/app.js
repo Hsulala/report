@@ -39,7 +39,7 @@ var tb=$('#tabs8');KW_TABS.forEach(function(t){var b=document.createElement('but
 renderTab('cook');
 
 /* 方案細節 */
-var yearHtml=function(t,price,n,months,avg,per){return '<h3>'+t+'　'+price+'（未稅）</h3><ul><li>服務期間 '+months+' 個月，平均每月約 '+avg+'，平均每篇 '+per+'</li><li>SEO 文章共 '+n+' 篇，每篇 2,000 字以上、2 至 3 張圖</li><li>網站優化：全站標題與描述、效能與技術優化</li><li>關鍵字拓展與長尾字建議</li><li>AI 搜尋優化：品牌說法整理、結構化資料，讓搜尋與 AI 讀得懂</li><li>成效追蹤、持續優化與每月月報</li></ul><h3>共同不含</h3><ul><li>網站重建、購物車、線上金流、會員系統與客製資料庫功能，若超出現有網站支援範圍，另行確認範圍與報價</li><li>廣告投放費用與額外文章篇數</li></ul><p class="mn">金額為整份合約總價，付款方式依正式報價單為準。文章篇數分配在整個合作期間。</p>'};
+var yearHtml=function(t,price,n,months,avg,per){return '<h3>'+t+'　'+price+'（未稅）</h3><ul><li>服務期間 '+months+' 個月，平均每月約 '+avg+'，平均每篇 '+per+'</li><li>SEO 文章共 '+n+' 篇，每篇 2,000 字以上、2 至 3 張圖</li><li>網站優化：全站標題與描述、效能與技術優化</li><li>關鍵字拓展與長尾字建議</li><li>品牌說法整理與結構化資料（依後台可調整範圍）</li><li>文章分散在合約期間，每月持續上架</li><li>確實成效可用 LINE 機器人查詢</li></ul><h3>共同不含</h3><ul><li>網站重建、購物車、線上金流、會員系統與客製資料庫功能，若超出現有網站支援範圍，另行確認範圍與報價</li><li>廣告投放費用與額外文章篇數</li></ul><p class="mn">金額為整份合約總價，付款方式依正式報價單為準。文章篇數分配在整個合作期間。</p>'};
 var PLANS={
  y1:yearHtml('一年方案','NT$150,000',10,12,'NT$12,500','NT$15,000'),
  y2:yearHtml('兩年方案','NT$180,000',15,24,'NT$7,500','NT$12,000'),

@@ -384,7 +384,7 @@ body.paged .slide.on .cb i,body.scroll .rv.in .cb i{height:calc(var(--h)*.8)}
 .tag.yr{background:#FFF1CF;color:#9A6200}
 
 /* 好日籽 */
-h1,h2{font-family:var(--serif);font-weight:900;letter-spacing:.01em}
+h1,h2{font-family:var(--font);font-weight:800;letter-spacing:.01em}
 .st .to.dn{color:#B23A2A}
 .cover-art svg{position:relative;width:100%;max-width:420px}
 .row.go{cursor:pointer;transition:background .2s}
@@ -392,7 +392,7 @@ h1,h2{font-family:var(--serif);font-weight:900;letter-spacing:.01em}
 .row .pgref{display:inline-block;margin-top:6px;color:var(--red);font-weight:700;font-size:14px}
 .rows{max-width:1040px}
 .row{grid-template-columns:70px 1fr;}
-.row .q{font-family:var(--serif);font-size:40px;color:var(--red);line-height:1}
+.row .q{font-family:var(--font);font-size:40px;color:var(--red);line-height:1}
 .row b{display:block;margin-bottom:4px}
 .qtag{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700;letter-spacing:.06em;margin-left:10px;vertical-align:middle}
 .chk{width:100%}
