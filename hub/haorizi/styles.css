@@ -418,3 +418,12 @@ h1,h2{font-family:var(--font);font-weight:800;letter-spacing:.01em}
 #s9 .seg{margin-bottom:14px}
 #s9 .note{margin-top:10px}
 #s15 .rep td:nth-child(n+3){color:var(--ink)}#s15 .rep td:last-child{font-weight:700;color:var(--navy)}
+
+.case13{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;background:var(--white);border-radius:var(--r);padding:24px 28px;box-shadow:var(--sh)}
+.case13 h3{font-size:28px;margin:6px 0 2px}.case13 .per{color:var(--mute);font-size:14px;margin:0 0 14px}
+.cs-st{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.cs-st b{display:block;font-size:24px;color:var(--navy)}.cs-st span{font-size:13px;color:var(--mute)}
+.cs-fb{margin:0;padding-left:18px;font-size:15px;line-height:1.6}
+.cs-ch h4{margin:0 0 4px;font-size:15px;color:var(--navy)}.cs-ch svg{width:100%;height:auto;display:block}.cs-ch+.cs-ch{margin-top:10px}
+@media(max-width:860px){.case13{grid-template-columns:1fr;padding:18px}.cs-st b{font-size:20px}}
+@media(prefers-reduced-motion:no-preference){.cs-ch .ln{stroke-dasharray:1400;stroke-dashoffset:1400;animation:lnd 1.2s .2s ease forwards}@keyframes lnd{to{stroke-dashoffset:0}}}

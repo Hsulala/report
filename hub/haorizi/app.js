@@ -35,6 +35,34 @@ function renderTab(id){
   requestAnimationFrame(function(){requestAnimationFrame(function(){$$('.kwrow i',p).forEach(function(i){i.style.width=i.style.getPropertyValue('--w')})})});
   $$('#tabs8 button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.id===id)});
 }
+
+/* 案例成效：折線圖（點擊、曝光各一條） */
+function lineSvg(m,idx,label,unit){
+  var W=620,H=128,pl=58,pr=24,pt=14,pb=26,n=m.length,mx=Math.max.apply(null,m.map(function(r){return r[idx]})),
+      nice=Math.pow(10,Math.floor(Math.log(mx)/Math.LN10)),top=Math.ceil(mx/nice)*nice;if(top/mx>1.6)top=Math.ceil(mx/(nice/2))*(nice/2);
+  var x=function(i){return pl+(n===1?0:i*(W-pl-pr)/(n-1))},y=function(v){return pt+(H-pt-pb)*(1-v/top)};
+  var pts=m.map(function(r,i){return x(i).toFixed(1)+','+y(r[idx]).toFixed(1)}).join(' ');
+  var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+label+'每月折線圖">';
+  [0,.5,1].forEach(function(f){var v=top*f,yy=y(v);g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#DCE3CF"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#6B6B5E">'+Math.round(v).toLocaleString('en-US')+'</text>'});
+  var step=n>8?Math.ceil(n/6):1;
+  m.forEach(function(r,i){if(i%step===0||i===n-1)g+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="#6B6B5E">'+r[0].slice(2).replace('-','/')+'</text>'});
+  g+='<polyline class="ln" points="'+pts+'" fill="none" stroke="'+(idx===1?'#2B4627':'#B8741A')+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  m.forEach(function(r,i){g+='<circle cx="'+x(i)+'" cy="'+y(r[idx])+'" r="3.5" fill="'+(idx===1?'#2B4627':'#B8741A')+'"><title>'+r[0]+'　'+label+' '+r[idx].toLocaleString('en-US')+unit+'</title></circle>'});
+  return g+'</svg>';
+}
+function renderCase(id){
+  var c=CASES.filter(function(x){return x.id===id})[0],h='<div class="cs-l"><span class="tag">'+c.tag+'</span><h3></h3><p class="per"></p>';
+  h+='<div class="cs-st">'+c.stat.map(function(s){return '<div><b>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join('')+'</div>';
+  if(c.fb.length)h+='<ul class="cs-fb">'+c.fb.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul>';
+  h+='<p class="note" style="margin-top:12px"></p></div><div class="cs-r">';
+  if(c.m){h+='<div class="cs-ch"><h4>每月點擊（次）</h4>'+lineSvg(c.m,1,'點擊','次')+'</div><div class="cs-ch"><h4>每月曝光（次）</h4>'+lineSvg(c.m,2,'曝光','次')+'</div>'}
+  else{h+='<div class="cs-ch"><h4>山川製茶</h4><p class="note" style="margin:0">累計數字取自「抓成效」月度彙總，逐月曲線不在這份提案內展示。</p></div>'}
+  h+='</div>';
+  var p=$('#panel13');p.innerHTML=h;$('h3',p).textContent=c.name;$('.per',p).textContent=c.period;$('.note',p).textContent=c.note;
+  $$('#tabs13 button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.id===id)});
+}
+var tb13=$('#tabs13');CASES.forEach(function(c){var b=document.createElement('button');b.setAttribute('role','tab');b.dataset.id=c.id;b.textContent=c.name;b.addEventListener('click',function(){renderCase(c.id)});tb13.appendChild(b)});
+renderCase('qishi');
 var tb=$('#tabs8');KW_TABS.forEach(function(t){var b=document.createElement('button');b.setAttribute('role','tab');b.dataset.id=t.id;b.textContent=t.name;b.addEventListener('click',function(){renderTab(t.id)});tb.appendChild(b)});
 renderTab('cook');
 
