@@ -65,7 +65,7 @@ $("#seo-flow").innerHTML=[["遇到漏水的人先自己查","例如「水費暴�
 /* ---- 第 7 頁：關鍵字清單 ---- */
 (function(){
  var D=window.KW;$("#kwl-n").textContent=fmt(D.length);
- var order=["核心抓漏","費用價格","檢測與儀器","責任與漏水狀況","外牆與頂樓","外牆翻新與老屋","地區"];
+ var order=["核心抓漏","費用價格","檢測與儀器","責任與漏水狀況","外牆與頂樓","壁癌與浴室防水","老屋翻新與修繕","油漆與外牆磁磚","地區"];
  var items=[{label:"全部 "+D.length,g:null}].concat(order.map(function(g){return {label:g+" "+D.filter(function(r){return r[4]===g}).length,g:g}}));
  var curG=null,mode=0;
  function rows(){var r=D.filter(function(x){return !curG||x[4]===curG});return r.slice().sort(function(a,b){return mode===0?b[1]-a[1]:((b[3]||0)-(a[3]||0))||b[1]-a[1]})}
@@ -171,7 +171,7 @@ var sources=[
  ["Ahrefs","2026/12/04 擷取：rocketfix.net 與 taichungrocket-leak.com.tw 的概覽、關鍵字與反向連結；nice25.com.tw 的自然關鍵字。皆為第三方工具估計，非 Google 實際排名或點擊。對應第 10、12、13 頁。"],
  ["官網公開頁面","2026/12/04、12/06 閱讀：taichungrocket-leak.com.tw 的 sitemap 與文章；rocketfix.net 的文章頁面（沒有抓到可讀的 sitemap）；tprk-leak.com.tw、rockettechleak.com.tw 與 chenbu.tw 的首頁。結構觀察依公開頁面判讀。對應第 11 頁。"],
  ["案例：污水管博士","Google Search Console（整站，網頁搜尋，2025/08/03–2026/12/02，月走勢至 2026/11）；文章結構取自公開網頁，點擊為各頁於該期間的累計。對應第 14、15 頁。"],
- ["示意內容","第 3 頁路徑與第 16 頁文章架構為示意，不代表已發布或已取得數據。"]
+ ["示意內容","第 6 頁路徑與第 16 頁文章架構為示意，不代表已發布或已取得數據。"]
 ];
 $("#menu-toc").innerHTML=slides.map(function(s,i){return '<button class="toc-i" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(s.dataset.title)+'</span></button>'}).join("");
 $("#menu-src").innerHTML=sources.map(function(s){return '<div class="src-i"><b>'+esc(s[0])+'</b>'+esc(s[1])+'</div>'}).join("");
