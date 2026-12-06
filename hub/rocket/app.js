@@ -54,7 +54,7 @@ $("#seo-flow").innerHTML=[["有需求的人先自己查","例如「屋頂漏水�
 /* ---- 第 11 頁：網站分析 ---- */
 (function(){
  tabs("si-tabs",window.SITE,function(it,i,first){
-  var h='<div class="box"><ul class="prl">'+it.rows.map(function(r){return '<li class="'+(r[2]?'me':'')+'"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></li>'}).join("")+'</ul></div>'+
+  var h='<div class="box"><ul class="prl stk">'+it.rows.map(function(r){return '<li class="'+(r[2]?'me':'')+'"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></li>'}).join("")+'</ul></div>'+
   '<div><h3 style="font-size:16px;color:var(--gold);letter-spacing:.06em">對搜尋的影響</h3><div class="q"><p>'+esc(it.why)+'</p></div><h3 style="font-size:16px;color:var(--gold);letter-spacing:.06em;margin-top:18px">我們建議怎麼處理</h3><div class="q"><p>'+esc(it.fix)+'</p></div></div>';
   put($("#si-panel"),h,first);
  });
