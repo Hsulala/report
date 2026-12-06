@@ -22,7 +22,7 @@ function tabs(id,items,onSel,keep){
 function put(el,html,first){el.innerHTML=html;if(!first){$$(":scope > *",el).forEach(function(c){c.classList.remove("swap");void c.offsetWidth;c.classList.add("swap")})}}
 
 /* ---- 第 3 頁：流程 ---- */
-$("#seo-flow").innerHTML=[["漏水的人先自己查","例如「水費暴增」「樓上漏水怎麼辦」「抓漏費用」",0],["看到搜尋結果","火箭的文章與網站出現在前面",1],["進入文章","回答費用、原因與責任，建立信任",1],["電話或 LINE 詢問","傳照片，由師傅評估",0]].map(function(p,i){return '<div class="node'+(p[2]?' me':'')+'" style="--k:'+i+'"><b>'+(i+1)+'　'+p[0]+(p[2]?'（我們負責）':'')+'</b><span>'+p[1]+'</span></div>'}).join("");
+$("#seo-flow").innerHTML=[["遇到漏水的人先自己查","例如「水費暴增」「樓上漏水怎麼辦」「抓漏費用」",0],["看到搜尋結果","火箭的文章與網站出現在前面",1],["進入文章","回答費用、原因與責任，建立信任",1],["電話或 LINE 詢問","傳照片，由師傅評估",0]].map(function(p,i){return '<div class="node'+(p[2]?' me':'')+'" style="--k:'+i+'"><b>'+(i+1)+'　'+p[0]+(p[2]?'（我們負責）':'')+'</b><span>'+p[1]+'</span></div>'}).join("");
 
 /* ---- 第 7 頁：真實搜尋畫面 ---- */
 (function(){
