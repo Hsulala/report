@@ -21,8 +21,24 @@ function tabs(id,items,onSel,keep){
 }
 function put(el,html,first){el.innerHTML=html;if(!first){$$(":scope > *",el).forEach(function(c){c.classList.remove("swap");void c.offsetWidth;c.classList.add("swap")})}}
 
+/* ---- 業務勾選（第 2 頁）與後續頁面連動 ---- */
+var BZ={
+ a:{n:"科技抓漏與漏水檢測",kw:["核心抓漏","檢測與儀器","費用價格","地區"],sc:["先自己查漏水","想知道多少錢","想知道誰要負責","找人處理與在地"],tp:["熱像儀與儀器檢測，怎麼判斷漏水位置","抓漏費用怎麼算","漏水責任歸屬與處理步驟"]},
+ b:{n:"防水工程",kw:["外牆與頂樓","費用價格","地區"],sc:["外牆與頂樓防水","想知道多少錢","找人處理與在地"],tp:["外牆防水工法比較","頂樓與屋頂防水費用"]},
+ c:{n:"壁癌與天花板漏水",kw:["壁癌與浴室防水","責任與漏水狀況"],sc:["壁癌與浴室防水","想知道誰要負責"],tp:["壁癌原因與處理順序","天花板漏水怎麼辦"]},
+ d:{n:"油漆",kw:["油漆與外牆磁磚"],sc:[],tp:["外牆與室內油漆費用","外牆磁磚剝落怎麼處理"]},
+ e:{n:"老屋翻新與統包修繕",kw:["老屋翻新與案例","補助與貸款","費用與預算","浴室與廚房翻修","水電、泥作與隔間","老屋在地搜尋"],sc:["老屋翻新","老屋翻新費用","補助與貸款","浴室與廚房翻修"],tp:["老屋翻新費用怎麼算","老屋翻新補助與申請","浴室翻修價格與流程"]}
+};
+var BS=[];var BL_=[];
+function bizLoad(){try{BS=JSON.parse(localStorage.getItem("rocket-biz")||"[]")}catch(e){BS=[]}}
+function bizSet(v){BS=v;try{localStorage.setItem("rocket-biz",JSON.stringify(v))}catch(e){}BL_.forEach(function(f){f()})}
+function bizOn(f){BL_.push(f)}
+function bizHas(key,field){if(!BS.length)return true;return BS.some(function(k){return BZ[k][field].indexOf(key)>-1})}
+function decorate(id,keyOf){var box=$("#"+id);if(!box)return;$$(".chip",box).forEach(function(b,i){var k=keyOf(i);b.classList.remove("sel","dim");if(!BS.length||k===null)return;b.classList.add(k?"sel":"dim")})}
+bizLoad();
+
 /* ---- 第 3 頁：流程 ---- */
-$("#seo-flow").innerHTML=[["遇到漏水的人先自己查","例如「水費暴增」「樓上漏水怎麼辦」「抓漏費用」",0],["看到搜尋結果","火箭的文章與網站出現在前面",1],["進入文章","回答費用、原因與責任，建立信任",1],["電話或 LINE 詢問","傳照片，由師傅評估",0]].map(function(p,i){return '<div class="node'+(p[2]?' me':'')+'" style="--k:'+i+'"><b>'+(i+1)+'　'+p[0]+(p[2]?'（我們負責）':'')+'</b><span>'+p[1]+'</span></div>'}).join("");
+$("#seo-flow").innerHTML=[["有需求的人先自己查","例如「屋頂漏水怎麼辦」「壁癌處理」「老屋翻新費用」",0],["看到搜尋結果","火箭的文章與網站出現在前面",1],["進入文章","回答原因、費用與責任，建立信任",1],["電話或 LINE 詢問","傳照片，由師傅評估",0]].map(function(p,i){return '<div class="node'+(p[2]?' me':'')+'" style="--k:'+i+'"><b>'+(i+1)+'　'+p[0]+(p[2]?'（我們負責）':'')+'</b><span>'+p[1]+'</span></div>'}).join("");
 
 /* ---- 第 7 頁：真實搜尋畫面 ---- */
 (function(){
@@ -55,24 +71,33 @@ $("#seo-flow").innerHTML=[["遇到漏水的人先自己查","例如「水費暴�
 /* ---- 第 4 頁：搜尋情境 ---- */
 (function(){
  var S=window.SC;
+ function decSC(){decorate("sc-tabs",function(i){return bizHas(S[i].t,"sc")&&BS.some(function(k){return BZ[k].sc.indexOf(S[i].t)>-1})?1:0})}
  tabs("sc-tabs",S,function(it,i,first){
   var h='<div class="box"><ul class="vl head"><li><span>搜尋詞</span><b>月搜尋量</b><i>最高出價 NT$</i></li></ul><ul class="vl">'+it.terms.map(function(t){return '<li><span>'+esc(t[0])+'</span><b>'+fmt(t[1])+'</b><i>'+t[2].split("～")[1]+'</i></li>'}).join("")+'</ul></div>'+
   '<div><h3 style="font-size:16px;color:var(--gold);letter-spacing:.06em">他們想知道</h3>'+it.ask.map(function(a){return '<div class="q"><p>'+esc(a)+'</p></div>'}).join("")+'<h3 style="font-size:16px;color:var(--gold);letter-spacing:.06em;margin-top:18px">火箭怎麼接上</h3><div class="q"><p>'+esc(it.link)+'</p></div></div>';
   put($("#sc-panel"),h,first);
  });
+ decSC();bizOn(decSC);
 })();
 
 /* ---- 第 7 頁：關鍵字清單 ---- */
 (function(){
  var D=window.KW;$("#kwl-n").textContent=fmt(D.length);
- var lanes=[{label:"漏水與抓漏",gs:["核心抓漏","費用價格","檢測與儀器","責任與漏水狀況","外牆與頂樓","壁癌與浴室防水","地區"]},{label:"老屋翻新與修繕",gs:["老屋翻新與修繕","油漆與外牆磁磚"]}];
+ var lanes=[{label:"漏水與抓漏",gs:["核心抓漏","費用價格","檢測與儀器","責任與漏水狀況","外牆與頂樓","壁癌與浴室防水","地區"]},{label:"老屋翻新與修繕",gs:["老屋翻新與案例","補助與貸款","費用與預算","浴室與廚房翻修","水電、泥作與隔間","老屋在地搜尋","油漆與外牆磁磚"]}];
+ var subItems=[];
+ function selG(g){return BS.some(function(k){return BZ[k].kw.indexOf(g)>-1})}
+ function decKW(){decorate("kwl-lane",function(i){if(i===0)return null;return lanes[i-1].gs.some(selG)?1:0});decorate("kwl-tabs",function(i){if(i===0)return null;return selG(subItems[i].g)?1:0});sum()}
+ function sum(){var el=$("#kwl-sum");if(!el)return;if(!BS.length){el.textContent="尚未在第 2 頁勾選業務，以下為全部候選詞。勾選後，會標出對應的分組。";return}
+  var gs=[];BS.forEach(function(k){BZ[k].kw.forEach(function(g){if(gs.indexOf(g)<0)gs.push(g)})});
+  var rs=D.filter(function(r){return gs.indexOf(r[4])>-1}).sort(function(a,b){return b[1]-a[1]});
+  el.textContent="依第 2 頁勾選的 "+BS.length+" 項業務（"+BS.map(function(k){return BZ[k].n}).join("、")+"），對應 "+gs.length+" 個分組、"+rs.length+" 組關鍵字；搜尋量較大的有："+rs.slice(0,4).map(function(r){return r[0]+" "+fmt(r[1])}).join("、")+"。有標 ◆ 的分組是勾選項目。"}
  var curG=null,curL=null,mode=0;
  function cnt(gs){return D.filter(function(r){return !gs||gs.indexOf(r[4])>-1}).length}
- function sub(){var gs=curL?curL.gs:null;var it=[{label:"全部 "+cnt(gs),g:null}].concat((gs||lanes[0].gs.concat(lanes[1].gs)).map(function(g){return {label:g+" "+cnt([g]),g:g}}));curG=null;tabs("kwl-tabs",it,function(x){curG=x.g;grid()})}
+ function sub(){var gs=curL?curL.gs:null;var it=[{label:"全部 "+cnt(gs),g:null}].concat((gs||lanes[0].gs.concat(lanes[1].gs)).map(function(g){return {label:g+" "+cnt([g]),g:g}}));curG=null;subItems=it;tabs("kwl-tabs",it,function(x){curG=x.g;grid()});decKW()}
  function rows(){var r=D.filter(function(x){return curG?x[4]===curG:(!curL||curL.gs.indexOf(x[4])>-1)});return r.slice().sort(function(a,b){return mode===0?b[1]-a[1]:((b[3]||0)-(a[3]||0))||b[1]-a[1]})}
  function grid(){var rs=rows(),mx=Math.max.apply(null,rs.map(function(r){return r[1]}));
   $("#kwl-grid").innerHTML=rs.map(function(r){return '<div class="kwr"><span class="t"><span class="bar" style="--w:'+Math.max(2,r[1]/mx*120)+'px"></span>'+esc(r[0])+'</span><b>'+fmt(r[1])+'</b><i>'+(r[3]==null?"尚未取得":r[3].toFixed(2))+'</i></div>'}).join("")}
- tabs("kwl-lane",[{label:"全部 "+D.length,l:null}].concat(lanes.map(function(l){return {label:l.label+" "+cnt(l.gs),l:l}})),function(it){curL=it.l;sub();grid()});
+ tabs("kwl-lane",[{label:"全部 "+D.length,l:null}].concat(lanes.map(function(l){return {label:l.label+" "+cnt(l.gs),l:l}})),function(it){curL=it.l;sub();grid()});decKW();bizOn(decKW);
  tabs("kwl-sort",[{label:"依搜尋量"},{label:"依最高出價"}],function(it,i){mode=i;grid()});
 })();
 
@@ -144,17 +169,34 @@ tabs("cs-tabs",window.CASES.map(function(c){return {label:c.t.split("（")[0],c:
  $("#ar-rows").addEventListener("click",function(e){var b=e.target.closest(".arow");if(b)show(cur,+b.dataset.j)});
 })();
 
-/* ---- 第 11 頁：文章示意 ---- */
+/* ---- 文章示意 ---- */
 (function(){
- var W=window.WF;
- $("#wf-box").innerHTML='<div class="doc"><div class="tt">'+esc(W.title)+'</div>'+W.parts.map(function(p,i){return '<mark tabindex="0" role="button" data-i="'+i+'" aria-selected="'+(i===0)+'"><b>'+esc(p[0])+'</b>'+esc(p[1])+'</mark>'}).join("")+'</div><div id="wf-side"></div>';
+ var WS=window.WF,W=WS[0];
+ function build(){
+  $("#wf-box").innerHTML='<div class="doc"><div class="tt">'+esc(W.title)+'</div>'+W.parts.map(function(p,i){return '<mark tabindex="0" role="button" data-i="'+i+'" aria-selected="'+(i===0)+'"><b>'+esc(p[0])+'</b>'+esc(p[1])+'</mark>'}).join("")+'</div><div id="wf-side"></div>';
+  show(0);
+ }
  function show(i){
   $$("#wf-box mark").forEach(function(m,k){m.setAttribute("aria-selected",String(k===i))});
   put($("#wf-side"),'<div class="q"><h3>這一段在做什麼</h3><p>'+esc(W.parts[i][2])+'</p></div><p class="small" style="margin-top:14px"><span class="tag">示意</span>文章架構為示意，實際內容會依火箭工程行提供的服務範圍與案例撰寫。</p>');
  }
+ tabs("wf-tabs",WS.map(function(w){return {label:w.t+"文章"}}),function(it,i,first){W=WS[i];build()});
  $("#wf-box").addEventListener("click",function(e){var m=e.target.closest("mark");if(m)show(+m.dataset.i)});
  $("#wf-box").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches("mark")){show(+e.target.dataset.i);e.preventDefault();e.stopPropagation()}});
- show(0);
+})();
+
+/* ---- 方案頁、下一步：依勾選顯示 ---- */
+(function(){
+ function render(){
+  var pb=$("#plan-biz"),nb=$("#next-biz");
+  if(pb){
+   if(!BS.length){pb.innerHTML='<h3>文章主題怎麼分配</h3><p>確認業務後（第 2 頁），文章會依勾選的項目分配主題。目前尚未勾選。</p>'}
+   else{var n=BS.length;
+    pb.innerHTML='<h3>依第 2 頁勾選的 '+n+' 項業務，文章主題示意</h3><div class="pbr">'+BS.map(function(k){return '<div><b>'+esc(BZ[k].n)+'</b><ul>'+BZ[k].tp.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul></div>'}).join("")+'</div><p class="small">平均分配時，1 年 10 篇約每項 '+Math.max(1,Math.round(10/n))+' 篇；2 年 20 篇約每項 '+Math.max(1,Math.round(20/n))+' 篇；3 年 30 篇約每項 '+Math.max(1,Math.round(30/n))+' 篇。實際會依搜尋量與成效調整，不保證排名。</p>'}
+  }
+  if(nb){nb.textContent=BS.length?"　目前勾選："+BS.map(function(k){return BZ[k].n}).join("、")+"。":""}
+ }
+ render();bizOn(render);
 })();
 
 /* ---- 放大檢視 ---- */
@@ -255,11 +297,11 @@ requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.
 if(!isDeck()&&cur>0)slides[cur].scrollIntoView();
 /* ---- 第 2 頁：業務勾選 ---- */
 (function(){
- var box=$("#biz-ck");if(!box)return;var K="rocket-biz";var cb=$$("input",box);
- try{var s=JSON.parse(localStorage.getItem(K)||"[]");cb.forEach(function(c){c.checked=s.indexOf(c.value)>-1})}catch(e){}
- function upd(){var v=cb.filter(function(c){return c.checked}).map(function(c){return c.value});
-  try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}
-  $("#biz-n").textContent=v.length?"已勾選 "+v.length+" 項，我們會以這些為主，安排關鍵字與文章。":"勾選後，我們會以這幾項為主，安排關鍵字與文章。"}
- cb.forEach(function(c){c.onchange=upd});upd();
+ var box=$("#biz-ck");if(!box)return;var cb=$$("input",box);
+ cb.forEach(function(c){c.checked=BS.indexOf(c.value)>-1});
+ function upd(){bizSet(cb.filter(function(c){return c.checked}).map(function(c){return c.value}));
+  $("#biz-n").textContent=BS.length?"已勾選 "+BS.length+" 項。後面的搜尋情境、關鍵字、文章主題會標出對應的項目。":"勾選後，後面的搜尋情境、關鍵字與文章主題，會標出對應的項目。"}
+ cb.forEach(function(c){c.onchange=upd});
+ $("#biz-n").textContent=BS.length?"已勾選 "+BS.length+" 項。後面的搜尋情境、關鍵字、文章主題會標出對應的項目。":"勾選後，後面的搜尋情境、關鍵字與文章主題，會標出對應的項目。";
 })();
 })();

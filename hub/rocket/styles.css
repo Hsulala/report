@@ -278,3 +278,13 @@ h3{font-size:19px;margin-bottom:8px}
 .ck input:checked{background:var(--gold2)}
 .ck input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid var(--pu);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .kwl-bar+.kwl-bar{margin-top:6px}
+.chip.sel{border-color:var(--gold2);box-shadow:inset 0 -3px 0 var(--gold2)}
+.chip.sel::before{content:"◆ ";color:var(--gold2)}
+.chip.sel[aria-selected=true]::before{color:#fff}
+.chip.dim:not([aria-selected=true]){opacity:.5}
+.biznote{font-size:15px;color:var(--ink2,#444);margin:0 0 10px;padding:10px 14px;border-left:3px solid var(--gold2);background:rgba(0,0,0,.03)}
+.bizbox{margin:18px 0 6px;padding:18px 22px;border:1px solid var(--line);border-radius:4px;background:var(--white)}
+.bizbox h3{font-size:16px;color:var(--gold);letter-spacing:.06em;margin:0 0 10px}
+.bizbox .pbr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:8px}
+.bizbox ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.bizbox p{margin:0}
