@@ -271,3 +271,10 @@ h3{font-size:19px;margin-bottom:8px}
 .arow .ti small{font-family:ui-monospace,Menlo,monospace}
 .rd{font-size:15.5px;line-height:1.7}
 @media (max-width:899px){.lrow.w{grid-template-columns:96px 1fr 120px}.arow.one{grid-template-columns:1fr}}
+
+.ck{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ck label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;line-height:1.55}
+.ck input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin-top:3px;border:2px solid var(--gold2);border-radius:4px;background:#fff;cursor:pointer;position:relative}
+.ck input:checked{background:var(--gold2)}
+.ck input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid var(--pu);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.kwl-bar+.kwl-bar{margin-top:6px}

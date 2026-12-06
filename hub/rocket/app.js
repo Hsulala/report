@@ -65,13 +65,14 @@ $("#seo-flow").innerHTML=[["遇到漏水的人先自己查","例如「水費暴�
 /* ---- 第 7 頁：關鍵字清單 ---- */
 (function(){
  var D=window.KW;$("#kwl-n").textContent=fmt(D.length);
- var order=["核心抓漏","費用價格","檢測與儀器","責任與漏水狀況","外牆與頂樓","壁癌與浴室防水","老屋翻新與修繕","油漆與外牆磁磚","地區"];
- var items=[{label:"全部 "+D.length,g:null}].concat(order.map(function(g){return {label:g+" "+D.filter(function(r){return r[4]===g}).length,g:g}}));
- var curG=null,mode=0;
- function rows(){var r=D.filter(function(x){return !curG||x[4]===curG});return r.slice().sort(function(a,b){return mode===0?b[1]-a[1]:((b[3]||0)-(a[3]||0))||b[1]-a[1]})}
+ var lanes=[{label:"漏水與抓漏",gs:["核心抓漏","費用價格","檢測與儀器","責任與漏水狀況","外牆與頂樓","壁癌與浴室防水","地區"]},{label:"老屋翻新與修繕",gs:["老屋翻新與修繕","油漆與外牆磁磚"]}];
+ var curG=null,curL=null,mode=0;
+ function cnt(gs){return D.filter(function(r){return !gs||gs.indexOf(r[4])>-1}).length}
+ function sub(){var gs=curL?curL.gs:null;var it=[{label:"全部 "+cnt(gs),g:null}].concat((gs||lanes[0].gs.concat(lanes[1].gs)).map(function(g){return {label:g+" "+cnt([g]),g:g}}));curG=null;tabs("kwl-tabs",it,function(x){curG=x.g;grid()})}
+ function rows(){var r=D.filter(function(x){return curG?x[4]===curG:(!curL||curL.gs.indexOf(x[4])>-1)});return r.slice().sort(function(a,b){return mode===0?b[1]-a[1]:((b[3]||0)-(a[3]||0))||b[1]-a[1]})}
  function grid(){var rs=rows(),mx=Math.max.apply(null,rs.map(function(r){return r[1]}));
   $("#kwl-grid").innerHTML=rs.map(function(r){return '<div class="kwr"><span class="t"><span class="bar" style="--w:'+Math.max(2,r[1]/mx*120)+'px"></span>'+esc(r[0])+'</span><b>'+fmt(r[1])+'</b><i>'+(r[3]==null?"尚未取得":r[3].toFixed(2))+'</i></div>'}).join("")}
- tabs("kwl-tabs",items,function(it){curG=it.g;grid()});
+ tabs("kwl-lane",[{label:"全部 "+D.length,l:null}].concat(lanes.map(function(l){return {label:l.label+" "+cnt(l.gs),l:l}})),function(it){curL=it.l;sub();grid()});
  tabs("kwl-sort",[{label:"依搜尋量"},{label:"依最高出價"}],function(it,i){mode=i;grid()});
 })();
 
@@ -252,4 +253,13 @@ if(h>=1&&h<=N)cur=h-1;
 mode();
 requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.add("ready")})});
 if(!isDeck()&&cur>0)slides[cur].scrollIntoView();
+/* ---- 第 2 頁：業務勾選 ---- */
+(function(){
+ var box=$("#biz-ck");if(!box)return;var K="rocket-biz";var cb=$$("input",box);
+ try{var s=JSON.parse(localStorage.getItem(K)||"[]");cb.forEach(function(c){c.checked=s.indexOf(c.value)>-1})}catch(e){}
+ function upd(){var v=cb.filter(function(c){return c.checked}).map(function(c){return c.value});
+  try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}
+  $("#biz-n").textContent=v.length?"已勾選 "+v.length+" 項，我們會以這些為主，安排關鍵字與文章。":"勾選後，我們會以這幾項為主，安排關鍵字與文章。"}
+ cb.forEach(function(c){c.onchange=upd});upd();
+})();
 })();

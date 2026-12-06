@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>火箭工程行｜SEO 與搜尋能見度提案</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <main id="deck">
@@ -38,21 +38,22 @@
    <div style="--k:3"><div class="big">5<small>個官網</small></div><div class="lab">我們目前查到的數量<br>實際有幾個，待確認</div></div>
   </div>
   <div class="cols rv">
-   <div><h3>我們目前看到的業務</h3>
-    <ul class="list">
-     <li>科技抓漏（熱像儀等儀器檢測）與漏水檢測</li>
-     <li>屋頂、頂樓、浴室與外牆的防水工程，含蜘蛛人高空作業</li>
-     <li>壁癌與天花板漏水處理、油漆</li>
-     <li>老屋翻新與統包修繕：浴室翻修、管線更新、油漆、天花板、氣密窗</li>
-     <li>台中為總公司，北、中、南設有分公司</li>
-    </ul></div>
+   <div><h3>我們目前看到的業務（請勾選想優先讓人找到的）</h3>
+    <div class="ck" id="biz-ck">
+     <label><input type="checkbox" value="a"><span>科技抓漏（熱像儀等儀器檢測）與漏水檢測</span></label>
+     <label><input type="checkbox" value="b"><span>屋頂、頂樓、浴室與外牆的防水工程，含蜘蛛人高空作業</span></label>
+     <label><input type="checkbox" value="c"><span>壁癌與天花板漏水處理</span></label>
+     <label><input type="checkbox" value="d"><span>油漆</span></label>
+     <label><input type="checkbox" value="e"><span>老屋翻新與統包修繕：浴室翻修、管線更新、油漆、天花板、氣密窗</span></label>
+    </div>
+    <p class="small" id="biz-n">勾選後，我們會以這幾項為主，安排關鍵字與文章。</p></div>
    <div><h3>想請您確認的事</h3>
-    <ul class="list">
-     <li>哪些是主要業務，想優先讓人找到哪幾項</li>
-     <li>老屋翻新與統包修繕，實際承接哪些項目、有哪些案例可以公開</li>
-     <li>據點一共幾處、各自服務哪些區域（各官網頁尾寫 5 到 6 處，說法不一）</li>
-     <li>官網一共有幾個、各由誰維護</li>
-    </ul></div>
+    <div class="ck" id="biz-ck2">
+     <label><input type="checkbox"><span>老屋翻新與統包修繕，有案例可以公開</span></label>
+     <label><input type="checkbox"><span>據點一共幾處、各自服務哪些區域（各官網頁尾寫 5 到 6 處，說法不一）</span></label>
+     <label><input type="checkbox"><span>官網一共有幾個、各由誰維護</span></label>
+     <label><input type="checkbox"><span>台中為總公司，北、中、南分公司的名稱與電話</span></label>
+    </div></div>
   </div>
  </div>
 </section>
@@ -161,6 +162,7 @@
   <h2 class="rv">這些關鍵字，都有人在搜</h2>
   <p class="lead rv">Google Ads 關鍵字工具查到的搜尋量（台灣，2026/12/04、12/06），共 <b id="kwl-n">0</b> 組與抓漏、防水、壁癌、老屋翻新相關的詞，依主題分組。這是我們評估主打方向的候選詞，並已排除同業的品牌名稱。</p>
   <div class="kwl rv">
+   <div class="kwl-bar"><div class="tabs" role="tablist" id="kwl-lane"></div></div>
    <div class="kwl-bar"><div class="tabs" role="tablist" id="kwl-tabs"></div><div class="tabs" role="tablist" id="kwl-sort"></div></div>
    <div class="kwl-head"><span>搜尋詞</span><span>月搜尋量</span><span>最高出價 NT$</span></div>
    <div class="kwl-grid" id="kwl-grid"></div>
@@ -400,7 +402,7 @@
  <div class="menu-nav"><button class="chip" id="prev">上一頁</button><button class="chip" id="next">下一頁</button></div>
 </div>
 
-<script src="data.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
