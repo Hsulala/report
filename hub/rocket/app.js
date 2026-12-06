@@ -22,7 +22,7 @@ function tabs(id,items,onSel,keep){
 function put(el,html,first){el.innerHTML=html;if(!first){$$(":scope > *",el).forEach(function(c){c.classList.remove("swap");void c.offsetWidth;c.classList.add("swap")})}}
 
 /* ---- 第 3 頁：流程 ---- */
-$("#seo-flow").innerHTML=[["漏水的人搜尋","例如「抓漏費用」「樓上漏水怎麼辦」",0],["看到搜尋結果","火箭的文章與網站出現在前面",1],["進入文章","回答費用、原因與責任，建立信任",1],["電話或 LINE 詢問","傳照片，由師傅評估",0]].map(function(p,i){return '<div class="node'+(p[2]?' me':'')+'" style="--k:'+i+'"><b>'+(i+1)+'　'+p[0]+(p[2]?'（我們負責）':'')+'</b><span>'+p[1]+'</span></div>'}).join("");
+$("#seo-flow").innerHTML=[["漏水的人先自己查","例如「水費暴增」「樓上漏水怎麼辦」「抓漏費用」",0],["看到搜尋結果","火箭的文章與網站出現在前面",1],["進入文章","回答費用、原因與責任，建立信任",1],["電話或 LINE 詢問","傳照片，由師傅評估",0]].map(function(p,i){return '<div class="node'+(p[2]?' me':'')+'" style="--k:'+i+'"><b>'+(i+1)+'　'+p[0]+(p[2]?'（我們負責）':'')+'</b><span>'+p[1]+'</span></div>'}).join("");
 
 /* ---- 第 7 頁：真實搜尋畫面 ---- */
 (function(){
@@ -65,7 +65,7 @@ $("#seo-flow").innerHTML=[["漏水的人搜尋","例如「抓漏費用」「樓�
 /* ---- 第 7 頁：關鍵字清單 ---- */
 (function(){
  var D=window.KW;$("#kwl-n").textContent=fmt(D.length);
- var order=["核心抓漏","費用價格","檢測與儀器","責任與漏水狀況","外牆與頂樓","地區"];
+ var order=["核心抓漏","費用價格","檢測與儀器","責任與漏水狀況","外牆與頂樓","外牆翻新與老屋","地區"];
  var items=[{label:"全部 "+D.length,g:null}].concat(order.map(function(g){return {label:g+" "+D.filter(function(r){return r[4]===g}).length,g:g}}));
  var curG=null,mode=0;
  function rows(){var r=D.filter(function(x){return !curG||x[4]===curG});return r.slice().sort(function(a,b){return mode===0?b[1]-a[1]:((b[3]||0)-(a[3]||0))||b[1]-a[1]})}
@@ -166,7 +166,7 @@ document.addEventListener("click",function(e){var b=e.target.closest(".shot-b");
 var slides=$$(".slide"),N=slides.length,cur=0;
 var sources=[
  ["Google 搜尋畫面","2026/12/06 取得的三組搜尋畫面截圖：「抓漏費用」「抓漏費用怎麼算」「台中抓漏推薦」。AI 摘要與搜尋結果因人、因時間而異，內容為當次畫面的觀察。對應第 7、8 頁。"],
- ["Google Ads 關鍵字工具（Keyword Planner）","2026/12/04 於營運中控台查詢，地區台灣、繁體中文、幣別新台幣；以 20 組種子詞取得相關詞，本提案排除同業品牌字。月搜尋量為平均值；頁首最高出價為廣告歷史參考，不是 SEO 費用或保證成本；相關詞未回傳出價者標示「尚未取得」。對應第 4、5、6 頁。"],
+ ["Google Ads 關鍵字工具（Keyword Planner）","2026/12/04、12/06 於營運中控台查詢，地區台灣、繁體中文、幣別新台幣；以 20 組種子詞取得相關詞，本提案排除同業品牌字。月搜尋量為平均值；頁首最高出價為廣告歷史參考，不是 SEO 費用或保證成本；相關詞未回傳出價者標示「尚未取得」。對應第 4、5、6 頁。"],
  ["Google 地圖與業務資料","火箭工程行評分 4.7、228 則評論、營業 10 年，取自 Google 搜尋畫面的商家區；內部行銷同仁 6 位，來自電話開發紀錄，據點數量（4 間或 6 間）尚待確認。對應第 2、7、17 頁。"],
  ["Ahrefs","2026/12/04 擷取：rocketfix.net 與 taichungrocket-leak.com.tw 的概覽、關鍵字與反向連結；nice25.com.tw 的自然關鍵字。皆為第三方工具估計，非 Google 實際排名或點擊。對應第 10、12、13 頁。"],
  ["兩個官網公開頁面","2026/12/04 閱讀：taichungrocket-leak.com.tw 的 sitemap 與文章；rocketfix.net 的文章頁面（我們沒有抓到可讀的 sitemap）。結構觀察依公開頁面判讀。對應第 11 頁。"],
