@@ -293,3 +293,16 @@ h3{font-size:19px;margin-bottom:8px}
 .prl.stk li span{display:block;font-size:13.5px;letter-spacing:.06em;color:var(--rust,#b8400f);font-weight:600;margin-bottom:4px}
 .prl.stk li b{display:block;max-width:none;text-align:left;font-size:15px;line-height:1.6;color:var(--ink,#222);font-weight:400}
 .prl.stk li.me span{color:var(--rust,#b8400f)}
+.st{border:1px solid var(--line);border-radius:4px;background:var(--white);overflow-x:auto}
+.st .sr{display:grid;grid-template-columns:minmax(230px,2.4fr) repeat(4,1fr);gap:10px;padding:11px 20px;border-bottom:1px solid var(--line);align-items:baseline;min-width:620px;font-size:16px}
+.st .sr:last-child{border-bottom:0}
+.st .sr span:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.st .sr b{font-weight:600}.st .sr em{font-style:normal;color:var(--mute);font-size:13px;margin-left:8px}
+.st .sh{font-size:13px;color:var(--mute);letter-spacing:.06em;background:var(--tint)}
+.st .hi{background:rgba(245,194,43,.14)}
+.st .sf{font-weight:600;background:var(--tint)}
+.prl.cp li{padding:6px 0;font-size:15px}
+#rk-panel>div{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:16px 20px}
+#rk-panel h3{font-size:16px;margin-bottom:6px}
+.prl.cp li span em{display:inline;margin-left:10px}
+.prl.cp li{padding:5px 0;font-size:14.5px}
