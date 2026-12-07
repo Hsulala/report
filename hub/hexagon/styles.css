@@ -309,7 +309,7 @@ body.deck .slide.active{transform:none}
 .split[hidden]{display:none}
 
 /* 方案頁 */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:20px}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:20px}
 .plan{display:block;cursor:pointer}
 .plan input{position:absolute;opacity:0;pointer-events:none}
 .plan-in{display:block;height:100%;padding:20px 22px;border:1px solid var(--line);border-radius:8px;background:var(--white);transition:border-color .2s,box-shadow .2s,transform .2s}

@@ -1,10 +1,10 @@
 (function(){
  var P=window.PLANS,S=window.SERVICES,box=document.getElementById("plan-opts"),det=document.getElementById("plan-detail");if(!box)return;
  function f(n){return Number(n).toLocaleString("en-US")}
- function money(n){return n==null?"待定":"NT$ "+f(n)}
+ function money(n){return typeof n==="string"?"已包含":n==null?"待定":"NT$ "+f(n)}
  function calc(p){
-  var sum=0,pend=false;S.forEach(function(s){var v=p.items[s.id];if(v===undefined)return;if(v==null)pend=true;else sum+=v});
-  var ls=0;S.forEach(function(s){var v=p.items[s.id];if(v===undefined||v==null)return;ls+=(p.list&&p.list[s.id])||v});
+  var sum=0,pend=false;S.forEach(function(s){var v=p.items[s.id];if(v===undefined||typeof v==="string")return;if(v==null)pend=true;else sum+=v});
+  var ls=0;S.forEach(function(s){var v=p.items[s.id];if(v===undefined||v==null||typeof v==="string")return;ls+=(p.list&&p.list[s.id])||v});
   return {t:sum,pend:pend,l:ls};
  }
  function mm(n,pend){return "NT$ "+f(n)+(pend?"＋網站":"")}
@@ -18,10 +18,10 @@
  }).join("");
  function show(id){
   var p=P.filter(function(x){return x.id===id})[0],L=[];
-  L.push("網站製作與上線（已包含）");
-  if(p.items.local!==undefined)L.push("地標（Google 商家）：內容擴充、貼文發布、評論回覆");
+  L.push("網站製作與上線（已包含在方案價內）");
+  if(p.items.local!==undefined)L.push("地標（Google 商家）：內容擴充、每月四則貼文、評論回覆");
   if(p.items.ig!==undefined)L.push("社群（Instagram）：每週發布貼文");
-  if(p.items.seo!==undefined)L.push("SEO 與 AI 搜尋：網站正式上線後陸續發布專欄文章，兩年共 "+p.articles+" 篇");
+  if(p.items.seo!==undefined)L.push("SEO 與 AI 搜尋：網站正式上線後陸續發布專欄文章，共 "+p.articles+" 篇");
   (p.bonus||[]).forEach(function(b){L.push("加贈："+b)});
   L.push("付款：分 "+p.periods+" 期零利率；平均每月投入是按服務期間攤算的比較金額，不是付款方式");
   det.innerHTML='<h3>'+p.label+'：服務 '+p.months+' 個月</h3><ul class="list">'+L.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>';

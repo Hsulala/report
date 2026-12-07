@@ -9,15 +9,11 @@ window.SERVICES=[
  {id:"ig",label:"社群（Instagram）"},
  {id:"seo",label:"SEO 與 AI 搜尋文章"}
 ];
-/* 三個方案（比照同事的做法）：單一地標、地標＋社群、地標＋社群＋SEO。
-   單價依 ULY 提供：地標 36,000／年（內容擴充、貼文發布、評論回覆）；社群 60,000／年（每週發布貼文）；
-   SEO 兩年 180,000（15 篇，12/1 起改用此價；原報 240,000／20 篇太高）。含 SEO 的方案以兩年計，地標與社群兩年各乘 2。
-   items 沒有列出的服務＝該方案不含。網站製作三案皆含，金額未定（null），總價顯示「＋網站」。
-   各案價格已是最低價，不設組合優惠；bonus 為加贈項目（可留空），用來給客人「賺到」的感覺。 */
+/* 兩個方案，皆為地標＋社群＋SEO 三項一起做，網站製作已包含於方案價（"含"）。
+   單價依 ULY 12/07 提供：地標 48,000／年（每月四則貼文、回覆評論）；社群 60,000／年；
+   SEO 一年 180,000（10 篇）、兩年 240,000（20 篇）。兩年的地標與社群為年價乘 2（待確認）。
+   list＝單項單購牌價，未決定前留空，不顯示。 */
 window.PLANS=[
- {id:"a",label:"地標方案",months:12,periods:12,articles:null,bonus:[],items:{web:null,local:36000},list:{}},
- {id:"b",label:"地標＋社群方案",months:12,periods:12,articles:null,bonus:[],items:{web:null,local:36000,ig:60000},list:{ig:70000}},
- {id:"c",label:"地標＋社群＋SEO 方案",months:24,periods:24,articles:15,bonus:[],items:{web:null,local:72000,ig:120000,seo:180000},list:{ig:140000,seo:200000}}
+ {id:"y1",label:"一年方案",months:12,periods:12,articles:10,bonus:[],items:{web:"含",local:48000,ig:60000,seo:180000},list:{}},
+ {id:"y2",label:"兩年方案",months:24,periods:24,articles:20,bonus:[],items:{web:"含",local:96000,ig:120000,seo:240000},list:{}}
 ];
-/* list＝單項單購牌價（只填比方案價高的項目）。方案頁會顯示「單購合計」「方案價」「省下」。
-   目前牌價為草稿示範：社群 70,000／年、SEO 200,000／兩年（地標維持 36,000，不加價）。ULY 決定後改這裡即可。 */
