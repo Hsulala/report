@@ -291,6 +291,7 @@ var sources=[
  ["尚未取得","Instagram 後台洞察、Google Search Console 與商家檔案數據，授權後取得。"]
 ];
 $("#menu-toc").innerHTML=slides.map(function(s,i){return '<button class="toc-i" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(s.dataset.title)+'</span></button>'}).join("");
+$("#menu-toc").insertAdjacentHTML("beforeend",'<a class="toc-i toc-x" href="/report/hexagon/"><b>↗</b><span>面訪版（12/08）</span></a>');
 $("#menu-src").innerHTML=sources.map(function(s){return '<div class="src-i"><b>'+esc(s[0])+'</b>'+esc(s[1])+'</div>'}).join("");
 var ring=$("#ring"),menu=$("#menu");
 function setMenu(open){menu.hidden=!open;ring.setAttribute("aria-expanded",String(open))}
