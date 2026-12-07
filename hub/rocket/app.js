@@ -133,8 +133,10 @@ function mkChart(C){
  for(i=0;i<n;i+=step){s+='<text x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle">'+C.months[i]+'</text>'}
  var pi=C.imp.map(function(v,j){return (j?"L":"M")+X(j).toFixed(1)+" "+Yi(v).toFixed(1)}).join(" ");
  var pc=C.clk.map(function(v,j){return (j?"L":"M")+X(j).toFixed(1)+" "+Yc(v).toFixed(1)}).join(" ");
+ var p2="";if(C.clk2){C.clk2.forEach(function(v,j){if(v!=null)p2+=(p2?"L":"M")+X(j).toFixed(1)+" "+Yc(v).toFixed(1)+" "})}
  s+='<path class="draw" id="p-i" d="'+pi+'" fill="none" stroke="#23272b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
  s+='<path class="draw" id="p-c" d="'+pc+'" fill="none" stroke="#ED5D2C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+ if(p2)s+='<path d="'+p2+'" fill="none" stroke="#8a8f96" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" stroke-linecap="round"/><circle id="g-2" r="5" fill="#fff" stroke="#8a8f96" stroke-width="3" style="display:none"/>';
  s+='<line id="g-line" y1="'+T+'" y2="'+(T+ph)+'" stroke="#c2410c" stroke-dasharray="4 4" stroke-width="1.2"/><circle id="g-i" r="5.5" fill="#fff" stroke="#23272b" stroke-width="3"/><circle id="g-c" r="5.5" fill="#fff" stroke="#ED5D2C" stroke-width="3"/>';
  s+='<rect id="hit" x="'+L+'" y="'+T+'" width="'+pw+'" height="'+ph+'" fill="transparent" style="cursor:pointer"/></svg>';
  box.innerHTML=s;
@@ -145,8 +147,9 @@ function mkChart(C){
   var x=X(j);$("#g-line",box).setAttribute("x1",x);$("#g-line",box).setAttribute("x2",x);
   $("#g-i",box).setAttribute("cx",x);$("#g-i",box).setAttribute("cy",Yi(C.imp[j]));
   $("#g-c",box).setAttribute("cx",x);$("#g-c",box).setAttribute("cy",Yc(C.clk[j]));
+  var g2=$("#g-2",box);if(g2){if(C.clk2[j]!=null){g2.style.display="";g2.setAttribute("cx",x);g2.setAttribute("cy",Yc(C.clk2[j]))}else g2.style.display="none"}
   var ap=C.impApprox[j]?"約 ":"";
-  $("#cs-read").innerHTML='<div><b>20'+C.months[j].slice(0,2)+' 年 '+(+C.months[j].slice(3))+' 月</b><span>統計月份</span></div><div><b>'+ap+fmt(C.imp[j])+'</b><span>搜尋曝光（次）</span></div><div><b>'+fmt(C.clk[j])+'</b><span>點擊（次）</span></div>';
+  $("#cs-read").innerHTML='<div><b>20'+C.months[j].slice(0,2)+' 年 '+(+C.months[j].slice(3))+' 月</b><span>統計月份</span></div><div><b>'+ap+fmt(C.imp[j])+'</b><span>搜尋曝光（次）</span></div><div><b>'+fmt(C.clk[j])+'</b><span>點擊（次）</span></div>'+(C.clk2?'<div><b>'+(C.clk2[j]!=null?fmt(C.clk2[j]):"—")+'</b><span>另一個站點擊（次）</span></div>':'');
  }
  $("#cs-months").onclick=function(e){var b=e.target.closest(".mchip");if(b)pick(+b.dataset.i)};
  $("#hit",box).addEventListener("click",function(e){var r=this.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*pw;pick(Math.max(0,Math.min(n-1,Math.round(px/(pw/(n-1))))))});
@@ -155,6 +158,7 @@ function mkChart(C){
 tabs("cs-tabs",window.CASES.map(function(c){return {label:c.t.split("（")[0],c:c}}),function(it,i,first){
  var C=it.c;
  $("#cs-lead").textContent=C.lead;
+ var cl=$("#cs-cl");if(cl)cl.innerHTML='<span style="--c:var(--pu)">曝光次數（左軸）</span><span style="--c:#ED5D2C">點擊次數（右軸）</span>'+(C.clk2?'<span style="--c:#8a8f96">'+esc(C.cmpName)+'</span>':'');
  mkChart(C);
  put($("#cs-res"),C.res.map(function(r){return '<div class="rr"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>'}).join(""),first);
  $("#cs-tl").innerHTML=C.tl.map(function(t){return '<li><b>'+esc(t[0])+'</b>'+esc(t[1])+'</li>'}).join("");
@@ -224,7 +228,7 @@ var sources=[
  ["Google 地圖與業務資料","火箭工程行評分 4.7、228 則評論、營業 10 年，取自 Google 搜尋畫面的商家區；內部行銷同仁 6 位，來自電話開發紀錄，據點數量（4 間或 6 間）尚待確認。對應第 2、3、18 頁。"],
  ["Ahrefs","2026/12/04–07 擷取：五個官網（taichungrocket-leak.com.tw、tprk-leak.com.tw、rockettechleak.com.tw、rocketfix.net、chenbu.tw）的概覽、關鍵字與反向連結；nice25.com.tw 的自然關鍵字。皆為第三方工具估計，非 Google 實際排名或點擊。對應第 4、5、7、14 頁。"],
  ["官網公開頁面","2026/12/04、12/06 閱讀：taichungrocket-leak.com.tw 的 sitemap 與文章；rocketfix.net 的文章頁面（沒有抓到可讀的 sitemap）；tprk-leak.com.tw、rockettechleak.com.tw 與 chenbu.tw 的首頁。結構觀察依公開頁面判讀。對應第 6 頁。"],
- ["案例：污水管博士","Google Search Console（整站，網頁搜尋，2025/08/03–2026/12/02，月走勢至 2026/11）；文章結構取自公開網頁，點擊為各頁於該期間的累計。對應第 15、16 頁。"],
+ ["案例：清潔特攻隊、污水管博士","Google Search Console（整站，網頁搜尋；清潔特攻隊兩個站 2025/10/13、2026/05/07 起至 2026/12/05，污水管博士 2025/08/03–2026/12/02，月走勢至 2026/11）；文章結構取自公開網頁，點擊為各頁於該期間的累計。對應第 15、16 頁。"],
  ["示意內容","第 10 頁路徑與第 17 頁文章架構為示意，不代表已發布或已取得數據。"]
 ];
 $("#menu-toc").innerHTML=slides.map(function(s,i){return '<button class="toc-i" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(s.dataset.title)+'</span></button>'}).join("");

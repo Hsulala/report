@@ -306,3 +306,4 @@ h3{font-size:19px;margin-bottom:8px}
 #rk-panel h3{font-size:16px;margin-bottom:6px}
 .prl.cp li span em{display:inline;margin-left:10px}
 .prl.cp li{padding:5px 0;font-size:14.5px}
+.readout{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
