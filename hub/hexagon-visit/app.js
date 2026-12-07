@@ -14,7 +14,7 @@ var sources=[
  ["Google Ads 關鍵字規劃工具（Keyword Planner）","2026/11/30 查詢，地區台灣、繁體中文、幣別新台幣，共 555 組搜尋詞；搜尋量為月平均，最高出價為 Google 頁首出價的高標，同一字不同廣告主的實際出價會有差異。"],
  ["2026/12/01 會議回報","現況：Instagram 為主要來源、LINE 預約未到的人未追蹤、Google 地標由內部維護、最新評論約一年前。"],
  ["Google 搜尋與商家檔案查閱","2026/11/30 於無痕視窗搜尋台中婚戒、翡翠、珠寶店及品牌名；Google 地圖商家檔案評分 4.9、43 則評論。"],
- ["文章與貼文方向","第 7、8、9、11 頁的文章題目與貼文主題為規劃方向，不代表已發布。"]
+ ["文章與貼文方向","第 8、9、10、12 頁的文章題目與貼文主題為規劃方向，不代表已發布。"]
 ];
 $("#menu-toc").innerHTML=slides.map(function(s,i){return '<button class="toc-i" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(s.dataset.title)+'</span></button>'}).join("");
 $("#menu-src").innerHTML=sources.map(function(s){return '<div class="src-i"><b>'+esc(s[0])+'</b>'+esc(s[1])+'</div>'}).join("");
