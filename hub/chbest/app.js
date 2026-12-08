@@ -57,10 +57,14 @@ tabs("sc-tabs",window.SC,function(it,i,first){
 })();
 
 /* 第 8 頁：出價階梯 */
-(function(){
- var rows=window.LAD.filter(function(r){return r[0]!=="外牆石頭漆"}).sort(function(a,b){return b[1]-a[1]||b[3]-a[3]}),mx=rows[0][1];
- $("#lad").innerHTML='<div class="vh"><span>關鍵字</span><span>每月搜尋次數</span><span>每次點擊最多願付</span></div>'+rows.map(function(r,i){return '<div class="vrow" style="--k:'+i+'"><span class="t">'+esc(r[0])+'</span><span class="vb"><i style="--w:'+(r[1]/mx*100).toFixed(1)+'%"></i><em>'+fmt(r[1])+'</em></span><span class="bd">NT$'+Math.round(r[3])+'</span></div>'}).join("");
-})();
+function renderVT(id,rows,hd){
+ var mx=Math.max.apply(null,rows.map(function(r){return r[1]}));
+ $("#"+id).innerHTML='<div class="vh"><span>關鍵字</span><span>每月搜尋次數</span><span>每次點擊最多願付</span></div>'+rows.map(function(r,i){return '<div class="vrow" style="--k:'+i+'"><span class="t">'+esc(r[0])+'</span><span class="vb"><i style="--w:'+(r[1]/mx*100).toFixed(1)+'%"></i><em>'+fmt(r[1])+'</em></span><span class="bd">NT$'+Math.round(r[3])+'</span></div>'}).join("");
+}
+renderVT("lad",window.LAD.filter(function(r){return r[0]!=="外牆石頭漆"}).sort(function(a,b){return b[1]-a[1]||b[3]-a[3]}));
+renderVT("tb",window.KW.filter(function(r){return ["老屋翻新","水電工程","統包工程","泥作工程","老屋翻修","舊屋翻新","高雄油漆工程","室內油漆","高雄室內裝潢"].indexOf(r[0])>-1}).sort(function(a,b){return b[1]-a[1]||b[3]-a[3]}));
+(function(){var P=window.PEER,mp=Math.max.apply(null,P.map(function(r){return r[1]}));
+ $("#pe").innerHTML=P.map(function(r,i){return '<div class="lrow w" style="--k:'+i+'"><span class="t">'+r[0]+'</span><span class="tr"><i style="--k:'+i+';--a:0%;--b:'+(r[1]/mp*100).toFixed(1)+'%"></i></span><span class="v">'+fmt(r[1])+'　'+r[2]+' 個詞</span></div>'}).join("");})();
 
 /* 第 9 頁：官網現況 */
 tabs("si-tabs",window.SITE,function(it,i,first){
@@ -181,11 +185,12 @@ document.addEventListener("click",function(e){var b=e.target.closest(".shot-b");
 var slides=$$(".slide"),N=slides.length,cur=0;
 var sources=[
  ["Google 搜尋畫面","2026/12/08 取得的三組搜尋畫面截圖：「外牆防水」「外牆拉皮」「高雄外牆防水」，地區台灣。AI 摘要與搜尋結果因人、因時間而異，內容為當次畫面的觀察。對應第 5、7 頁。"],
- ["Google Ads 關鍵字工具（Keyword Planner）","2026/12/08 於營運中控台查詢，地區台灣、繁體中文、幣別新台幣；本提案排除品牌、廠牌與 DIY 的字。月搜尋量為平均值；頁首最高出價為廣告歷史參考，不是 SEO 費用或保證成本；工具未回傳出價者標示「尚未取得」，「外牆拉皮」等 12 組寫法工具回傳「無資料」。對應第 6、7、8、9 頁。"],
- ["Ahrefs","2026/12/08 擷取：chbest.com.tw 的概覽與關鍵字（台灣，與 2026/06/08 比較），以及反向連結匯出 33 筆。為第三方工具估計，非 Google 實際排名或點擊；垃圾標記為 Ahrefs 的判斷。對應第 2、11 頁。"],
- ["官網公開頁面","2026/12/08 閱讀 chbest.com.tw：外牆防水與外牆拉皮兩個頁面、導覽與施工案例分類。內容為公開頁面所見，收錄情況需 Search Console 佐證。對應第 10 頁。"],
- ["案例：清潔特攻隊、污水管博士","Google Search Console（整站，網頁搜尋；清潔特攻隊兩個站 2025/10/13、2026/05/07 起至 2026/12/05，污水管博士 2025/08/03–2026/12/02，月走勢至 2026/11）；文章結構取自公開網頁，點擊為各頁於該期間的累計。對應第 12、13 頁。"],
- ["示意內容","第 3 頁路徑、第 4 頁 AI 說明與第 14 頁文章架構為示意，不代表已發布或已取得數據。"]
+ ["Google Ads 關鍵字工具（Keyword Planner）","2026/12/08 於營運中控台查詢，地區台灣、繁體中文、幣別新台幣；本提案排除品牌、廠牌與 DIY 的字。月搜尋量為平均值；頁首最高出價為廣告歷史參考，不是 SEO 費用或保證成本；工具未回傳出價者標示「尚未取得」，「外牆拉皮」等 12 組寫法工具回傳「無資料」。對應第 6、7、8、9、10 頁。"],
+ ["Ahrefs","2026/12/08 擷取：chbest.com.tw 的概覽與關鍵字（台灣，與 2026/06/08 比較），以及反向連結匯出 33 筆。為第三方工具估計，非 Google 實際排名或點擊；垃圾標記為 Ahrefs 的判斷。對應第 2、12 頁。"],
+ ["官網公開頁面","2026/12/08 閱讀 chbest.com.tw：外牆防水與外牆拉皮兩個頁面、導覽與施工案例分類。內容為公開頁面所見，收錄情況需 Search Console 佐證。對應第 11 頁。"],
+ ["案例：清潔特攻隊、污水管博士","Google Search Console（整站，網頁搜尋；清潔特攻隊兩個站 2025/10/13、2026/05/07 起至 2026/12/05，污水管博士 2025/08/03–2026/12/02，月走勢至 2026/11）；文章結構取自公開網頁，點擊為各頁於該期間的累計。對應第 14、15 頁。"],
+ ["同業：耐仕止漏家","Ahrefs 於 2026/12/04 擷取 nice25.com.tw（台灣，與上個月比較）；為第三方工具估計，非 Google 實際點擊，僅作對照，不代表千輝可得到相同結果。對應第 13 頁。"],
+ ["示意內容","第 3 頁路徑、第 4 頁 AI 說明與第 16 頁文章架構為示意，不代表已發布或已取得數據。"]
 ];
 $("#menu-toc").innerHTML=slides.map(function(s,i){return '<button class="toc-i" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(s.dataset.title)+'</span></button>'}).join("");
 $("#menu-src").innerHTML=sources.map(function(s){return '<div class="src-i"><b>'+esc(s[0])+'</b>'+esc(s[1])+'</div>'}).join("");
@@ -236,6 +241,7 @@ function mode(){
  document.body.classList.toggle("deck",isDeck());
  if(isDeck()){go(cur)}else{slides.forEach(function(s){s.classList.remove("active");s.classList.add("in")});onScroll()}
 }
+slides.forEach(function(s,i){s.classList.add("fx-"+"abcde"[i%5])});
 slides.forEach(function(s){var k=0;$$(".rv",s).forEach(function(e){if(!e.style.getPropertyValue("--d")){e.style.setProperty("--d",(k*.07).toFixed(2)+"s")}k++})});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!isDeck()&&!e.target.classList.contains("in")){e.target.classList.add("in");countUp(e.target)}})},{threshold:.12});
 slides.forEach(function(s){io.observe(s)});
