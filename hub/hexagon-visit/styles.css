@@ -407,3 +407,12 @@ body.deck .slide.active{transform:none}
 .prow{padding:5px 0}
 .prow .pt .small{display:inline-block;margin-left:10px}
 @media (min-width:900px){body.deck .prow .pt b{font-size:15.5px}}
+.pq4{grid-template-columns:repeat(4,1fr);gap:18px}
+.pq4 .pq{padding:22px 20px 16px}
+.pq4 .pq-l li b{font-size:17px}
+.pq.pickme{border:2px solid var(--gold);box-shadow:0 14px 36px rgba(176,125,70,.18)}
+.pq-ok li{display:block;padding-left:22px;position:relative}
+.pq-ok li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.pq-t small{display:block;margin:4px 0 0}
+@media (min-width:900px){body.deck .pq3 .pq-t .big{font-size:42px}}
+@media (max-width:899px){.pq4{grid-template-columns:1fr}}
