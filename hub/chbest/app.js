@@ -20,23 +20,26 @@ function tabs(id,items,onSel){
  sel(0,true);
 }
 function put(el,html,first){el.innerHTML=html;if(!first){$$(":scope > *",el).forEach(function(c){c.classList.remove("swap");void c.offsetWidth;c.classList.add("swap")})}}
-var H3='<h3 style="font-size:16px;color:var(--gold);letter-spacing:.06em">';var H3B='<h3 style="font-size:16px;color:var(--gold);letter-spacing:.06em;margin-top:18px">';
+function IC(n){return '<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
+var H3S='font-size:16px;color:var(--gold);letter-spacing:.06em';
+function H3(n){return '<h3 class="hi" style="'+H3S+'">'+IC(n)}
+function H3B(n){return '<h3 class="hi" style="'+H3S+';margin-top:18px">'+IC(n)}
 
 /* 第 3 頁：流程 */
-$("#seo-flow").innerHTML=[["有需求的人先自己查","例如「外牆防水價格」「外牆拉皮補助」「外牆磁磚剝落」",0],["看到搜尋結果","千輝的文章與網站出現在前面",1],["進入文章","回答原因、價格與做法，建立信任",1],["電話或 LINE 詢問","傳外牆照片，由師傅評估",0]].map(function(p,i){return '<div class="node'+(p[2]?' me':'')+'" style="--k:'+i+'"><b>'+(i+1)+'　'+p[0]+(p[2]?'（我們負責）':'')+'</b><span>'+p[1]+'</span></div>'}).join("");
+$("#seo-flow").innerHTML=[["search","屋主搜尋或問 AI","「外牆防水價格」「外牆拉皮費用」",0],["ai","看到結果與 AI 摘要","千輝的文章與網站出現在答案裡",1],["doc","進入文章","回答原因、價格與做法，建立信任",1],["phone","電話或 LINE 詢問","傳外牆照片，由師傅評估",0]].map(function(p,i){return '<div class="node'+(p[3]?' me':'')+'" style="--k:'+i+'"><span class="ib">'+IC(p[0])+'</span><b>'+p[1]+(p[3]?'（我們負責）':'')+'</b><span>'+p[2]+'</span></div>'}).join("");
 
 /* 第 4 頁：搜尋畫面 */
 tabs("se-tabs",window.SERP.map(function(x){return {label:"搜尋「"+x.t+"」",x:x}}),function(it,i,first){
  var x=it.x;
  var shots='<div class="shots">'+x.imgs.map(function(m,k){return '<div class="shot"><button type="button" class="shot-b tall" data-img="'+m[0]+'" data-alt="'+esc(m[1])+'"><img src="'+m[0]+'" alt="'+esc(m[1])+'" loading="lazy"><span class="zoom">點擊放大</span></button></div>'}).join("")+'</div>';
  var rows=x.rows.map(function(r,k){return '<div class="fix"><span class="n">'+(k+1)+'</span><div><p class="rd" style="color:var(--ink)">'+esc(r)+'</p></div></div>'}).join("");
- put($("#se-panel"),'<div>'+shots+'</div><div>'+H3+'畫面裡看到的</h3>'+rows+H3B+'這代表什麼</h3><div class="q"><p>'+esc(x.read)+'</p></div></div>',first);
+ put($("#se-panel"),'<div>'+shots+'</div><div>'+H3('search')+'畫面裡看到的</h3>'+rows+H3B('ai')+'這代表什麼</h3><div class="q"><p>'+esc(x.read)+'</p></div></div>',first);
 });
 
 /* 第 5 頁：搜尋情境 */
 tabs("sc-tabs",window.SC,function(it,i,first){
  var h='<div class="box"><ul class="vl head"><li><span>搜尋詞</span><b>月搜尋量</b><i>最高出價 NT$</i></li></ul><ul class="vl">'+it.terms.map(function(t){return '<li><span>'+esc(t[0])+'</span><b>'+fmt(t[1])+'</b><i>'+t[2].split("～")[1]+'</i></li>'}).join("")+'</ul></div>'+
- '<div>'+H3+'他們想知道</h3>'+it.ask.map(function(a){return '<div class="q"><p>'+esc(a)+'</p></div>'}).join("")+H3B+'千輝怎麼接上</h3><div class="q"><p>'+esc(it.link)+'</p></div></div>';
+ '<div>'+H3('chat')+'他們想知道</h3>'+it.ask.map(function(a){return '<div class="q"><p>'+esc(a)+'</p></div>'}).join("")+H3B('link')+'千輝怎麼接上</h3><div class="q"><p>'+esc(it.link)+'</p></div></div>';
  put($("#sc-panel"),h,first);
 });
 
@@ -54,12 +57,15 @@ tabs("sc-tabs",window.SC,function(it,i,first){
 })();
 
 /* 第 8 頁：出價階梯 */
-$("#lad").innerHTML=window.LAD.map(function(r,i){return '<div class="lrow'+(r[4]?' g':'')+'" style="--k:'+i+'"><span class="t">'+esc(r[0])+'</span><span class="tr"><i style="--k:'+i+';--a:'+(r[2]/150*100).toFixed(1)+'%;--b:'+(r[3]/150*100).toFixed(1)+'%" title="NT$'+r[2].toFixed(2)+'～'+r[3].toFixed(2)+'"></i></span><span class="v">'+Math.round(r[2])+'～'+Math.round(r[3])+'　月 '+fmt(r[1])+'</span></div>'}).join("");
+(function(){
+ var rows=window.LAD.filter(function(r){return r[0]!=="外牆石頭漆"}).sort(function(a,b){return b[1]-a[1]||b[3]-a[3]}),mx=rows[0][1];
+ $("#lad").innerHTML='<div class="vh"><span>關鍵字</span><span>每月搜尋次數</span><span>每次點擊最多願付</span></div>'+rows.map(function(r,i){return '<div class="vrow" style="--k:'+i+'"><span class="t">'+esc(r[0])+'</span><span class="vb"><i style="--w:'+(r[1]/mx*100).toFixed(1)+'%"></i><em>'+fmt(r[1])+'</em></span><span class="bd">NT$'+Math.round(r[3])+'</span></div>'}).join("");
+})();
 
 /* 第 9 頁：官網現況 */
 tabs("si-tabs",window.SITE,function(it,i,first){
  var h='<div class="box"><ul class="prl stk">'+it.rows.map(function(r){return '<li class="'+(r[2]?'me':'')+'"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></li>'}).join("")+'</ul></div>'+
- '<div>'+H3+'對搜尋的影響</h3><div class="q"><p>'+esc(it.why)+'</p></div>'+H3B+'我們建議怎麼處理</h3><div class="q"><p>'+esc(it.fix)+'</p></div></div>';
+ '<div>'+H3('chart')+'對搜尋的影響</h3><div class="q"><p>'+esc(it.why)+'</p></div>'+H3B('check')+'我們建議怎麼處理</h3><div class="q"><p>'+esc(it.fix)+'</p></div></div>';
  put($("#si-panel"),h,first);
 });
 
@@ -157,7 +163,7 @@ tabs("cs-tabs",window.CASES.map(function(c){return {label:c.t.split("（")[0],c:
  function per(p){return p.total/p.p}
  function avg(p){return Math.round(p.total/p.m)}
  box.innerHTML='<legend class="small" style="margin-bottom:10px">選擇合作年期（單選）</legend>'+P.map(function(p,i){return '<label style="--k:'+i+'"><input type="radio" name="plan" value="'+i+'"><div class="py">'+p.y+'方案</div><div class="per">NT$'+fmt(per(p))+'<small>／期</small></div><div class="pz">'+p.p+' 期零利率</div><dl><dt>合約總價（未稅）</dt><dd>NT$'+fmt(p.total)+'</dd><dt>服務期間</dt><dd>'+p.m+' 個月</dd><dt>文章總量</dt><dd>'+p.n+' 篇</dd><dt>平均每月投入（按服務期間攤算）</dt><dd>NT$'+fmt(avg(p))+'</dd></dl></label>'}).join("");
- function empty(){det.innerHTML='<h3>方案說明</h3><p class="small" style="margin:0">選擇上方一個方案，這裡會顯示服務期間、文章總量與付款方式。</p>'}
+ function empty(){det.innerHTML='<h3 class="hi">'+IC('coin')+'方案說明</h3><p class="small" style="margin:0">選擇上方一個方案，這裡會顯示服務期間、文章總量與付款方式。</p>'}
  function show(i){var p=P[i];
   det.innerHTML='<h3>'+p.y+'方案</h3><ul><li>服務期間 '+p.m+' 個月，合約總篇數 '+p.n+' 篇，網站上線後每月持續上架</li><li>含官網優化，設計頁 5 頁</li><li>合約總價 NT$'+fmt(p.total)+'（未稅），分 '+p.p+' 期零利率，每期 NT$'+fmt(per(p))+'；'+p.p+' 期 × NT$'+fmt(per(p))+' = NT$'+fmt(p.total)+'</li><li>平均每月投入（按服務期間攤算）NT$'+fmt(avg(p))+'，是用總價除以 '+p.m+' 個月的比較金額，不是另一種付款方式</li></ul>';
   det.classList.remove("swap");void det.offsetWidth;det.classList.add("swap")}
@@ -174,12 +180,12 @@ document.addEventListener("click",function(e){var b=e.target.closest(".shot-b");
 /* 目錄、資料來源、進度 */
 var slides=$$(".slide"),N=slides.length,cur=0;
 var sources=[
- ["Google 搜尋畫面","2026/12/08 取得的三組搜尋畫面截圖：「外牆防水」「外牆拉皮」「高雄外牆防水」，地區台灣。AI 摘要與搜尋結果因人、因時間而異，內容為當次畫面的觀察。對應第 4、6 頁。"],
- ["Google Ads 關鍵字工具（Keyword Planner）","2026/12/08 於營運中控台查詢，地區台灣、繁體中文、幣別新台幣；本提案排除品牌、廠牌與 DIY 的字。月搜尋量為平均值；頁首最高出價為廣告歷史參考，不是 SEO 費用或保證成本；工具未回傳出價者標示「尚未取得」，「外牆拉皮」等 12 組寫法工具回傳「無資料」。對應第 5、6、7、8 頁。"],
- ["Ahrefs","2026/12/08 擷取：chbest.com.tw 的概覽與關鍵字（台灣，與 2026/06/08 比較），以及反向連結匯出 33 筆。為第三方工具估計，非 Google 實際排名或點擊；垃圾標記為 Ahrefs 的判斷。對應第 2、10 頁。"],
- ["官網公開頁面","2026/12/08 閱讀 chbest.com.tw：外牆防水與外牆拉皮兩個頁面、導覽與施工案例分類。內容為公開頁面所見，收錄情況需 Search Console 佐證。對應第 9 頁。"],
- ["案例：清潔特攻隊、污水管博士","Google Search Console（整站，網頁搜尋；清潔特攻隊兩個站 2025/10/13、2026/05/07 起至 2026/12/05，污水管博士 2025/08/03–2026/12/02，月走勢至 2026/11）；文章結構取自公開網頁，點擊為各頁於該期間的累計。對應第 11、12 頁。"],
- ["示意內容","第 3 頁路徑與第 13 頁文章架構為示意，不代表已發布或已取得數據。"]
+ ["Google 搜尋畫面","2026/12/08 取得的三組搜尋畫面截圖：「外牆防水」「外牆拉皮」「高雄外牆防水」，地區台灣。AI 摘要與搜尋結果因人、因時間而異，內容為當次畫面的觀察。對應第 5、7 頁。"],
+ ["Google Ads 關鍵字工具（Keyword Planner）","2026/12/08 於營運中控台查詢，地區台灣、繁體中文、幣別新台幣；本提案排除品牌、廠牌與 DIY 的字。月搜尋量為平均值；頁首最高出價為廣告歷史參考，不是 SEO 費用或保證成本；工具未回傳出價者標示「尚未取得」，「外牆拉皮」等 12 組寫法工具回傳「無資料」。對應第 6、7、8、9 頁。"],
+ ["Ahrefs","2026/12/08 擷取：chbest.com.tw 的概覽與關鍵字（台灣，與 2026/06/08 比較），以及反向連結匯出 33 筆。為第三方工具估計，非 Google 實際排名或點擊；垃圾標記為 Ahrefs 的判斷。對應第 2、11 頁。"],
+ ["官網公開頁面","2026/12/08 閱讀 chbest.com.tw：外牆防水與外牆拉皮兩個頁面、導覽與施工案例分類。內容為公開頁面所見，收錄情況需 Search Console 佐證。對應第 10 頁。"],
+ ["案例：清潔特攻隊、污水管博士","Google Search Console（整站，網頁搜尋；清潔特攻隊兩個站 2025/10/13、2026/05/07 起至 2026/12/05，污水管博士 2025/08/03–2026/12/02，月走勢至 2026/11）；文章結構取自公開網頁，點擊為各頁於該期間的累計。對應第 12、13 頁。"],
+ ["示意內容","第 3 頁路徑、第 4 頁 AI 說明與第 14 頁文章架構為示意，不代表已發布或已取得數據。"]
 ];
 $("#menu-toc").innerHTML=slides.map(function(s,i){return '<button class="toc-i" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(s.dataset.title)+'</span></button>'}).join("");
 $("#menu-src").innerHTML=sources.map(function(s){return '<div class="src-i"><b>'+esc(s[0])+'</b>'+esc(s[1])+'</div>'}).join("");

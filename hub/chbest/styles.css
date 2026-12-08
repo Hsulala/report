@@ -328,3 +328,36 @@ h3{font-size:19px;margin-bottom:8px}
 .pdet li{margin-bottom:4px}
 @media (max-width:899px){.pl{grid-template-columns:1fr}.pl .per{font-size:34px}}
 .shot-b.wide{aspect-ratio:auto}
+
+/* v2：換行、圖示、搜尋價值表 */
+h1,h2,h3,.lead,p,li,.node b,.node span,.rr span,.lab{line-break:strict;word-break:normal;overflow-wrap:break-word}
+h1,h2{text-wrap:balance}
+.lead,p,li{text-wrap:pretty}
+.nb{display:inline-block}
+h1{max-width:none;font-size:clamp(28px,3.5vw,46px)}
+h2{max-width:none}
+.ic{width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:48px;height:48px;border-radius:50%;background:var(--lil);display:grid;place-items:center;margin-bottom:10px}
+.ib .ic{width:26px;height:26px}
+.node>.ib{display:grid}
+.node.me .ib{background:#fff}
+.hi{display:flex;align-items:center;gap:10px}
+.hi .ic{width:22px;height:22px}
+.aic>div{padding-top:6px}
+.vtab{display:grid;gap:9px;margin-bottom:6px}
+.vh,.vrow{display:grid;grid-template-columns:150px 1fr 150px;gap:16px;align-items:center}
+.vh{font-size:13.5px;color:var(--mute);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.vh span:last-child,.vrow .bd{text-align:right}
+.vrow{font-size:16px}
+.vrow .t{text-align:left;color:var(--pu);font-weight:600}
+.vb{position:relative;height:30px;background:#dfe7f2;border-radius:4px;overflow:hidden}
+.vb i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--pu);border-radius:4px;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--k)*.07s + .2s)}
+.slide.in .vb i{transform:scaleX(1)}
+.vb em{position:absolute;left:10px;top:0;bottom:0;display:flex;align-items:center;font-style:normal;font-size:14px;font-variant-numeric:tabular-nums;color:#fff;mix-blend-mode:normal;text-shadow:0 0 3px rgba(20,40,107,.6)}
+.vrow .bd{font-weight:600;font-size:18px;color:var(--gold);font-variant-numeric:tabular-nums}
+@media (max-width:899px){.vh,.vrow{grid-template-columns:96px 1fr 76px;gap:8px}.vrow{font-size:14px}.vrow .bd{font-size:15px}.vh{font-size:12px}h1{font-size:clamp(26px,7vw,34px)}}
+@media (prefers-reduced-motion:reduce){.vb i{transform:none!important;transition:none}}
+.vb{display:flex;align-items:center;gap:10px;background:none;overflow:visible}
+.vb i{position:static;display:block;height:100%;width:calc(var(--w)*.82);min-width:5px}
+.vb em{position:static;color:var(--pu);text-shadow:none;font-weight:600}
+.cover h1{font-size:clamp(26px,3.1vw,40px)}
