@@ -416,4 +416,5 @@ body.deck .slide.active{transform:none}
 .pq-t small{display:block;margin:4px 0 0}
 @media (min-width:900px){body.deck .pq3 .pq-t .big{font-size:42px}}
 @media (max-width:899px){.pq4{grid-template-columns:1fr}}
-.pq2{grid-template-columns:repeat(2,1fr);max-width:960px}@media (max-width:899px){.pq2{grid-template-columns:1fr}}
+
+.pq2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:960px;margin-left:auto;margin-right:auto}@media (max-width:899px){.pq2{grid-template-columns:1fr}}
