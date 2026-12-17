@@ -3,7 +3,7 @@
 // 流程：格式檢查 → 提交並推送 hub/<資料夾> 到 main → 觸發 Actions「Deploy proposals to hub」(only=<資料夾>)
 //       → 等部署完成 → 印出正式網址並確認網址回 200。
 // 只印出少量結果行，方便 AI 代理執行時不浪費 token。
-// 需要：Node 18+、git、可推送 Hsulala/report 的 GitHub 權限（GH_TOKEN / GITHUB_TOKEN 環境變數，或已 `gh auth login`）。
+// 需要：Node 18+、git、可推送 Hsulala/report 的 GitHub 權限（已 `gh auth login`，或 GH_TOKEN / GITHUB_TOKEN 環境變數）。
 // 不需要也不會讀取 Cloudflare 金鑰（部署在 GitHub Actions 上跑）。
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -52,10 +52,21 @@ if (!flags.has('--no-push')) {
 }
 
 // 3. 觸發 Actions
-let token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
-if (!token) { try { token = execFileSync('gh', ['auth', 'token'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { /* 下面統一報錯 */ } }
-if (!token) die('沒有 GitHub 權限：請設定 GH_TOKEN 環境變數，或先執行 gh auth login');
+// 有 gh CLI 就用 gh api（沿用 gh auth login 的登入）；沒有就用 GH_TOKEN / GITHUB_TOKEN 直接呼叫 REST。
+let hasGh = false;
+try { execFileSync('gh', ['--version'], { stdio: 'ignore' }); hasGh = true; } catch { /* 沒裝 gh */ }
+const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
+if (!hasGh && !token) die('沒有 GitHub 權限：請安裝 gh 並執行 gh auth login，或設定 GH_TOKEN 環境變數');
 const gh = async (path, init = {}) => {
+  if (hasGh) {
+    const a = ['api', '-X', init.method || 'GET', `repos/${REPO}${path}`];
+    if (init.body) a.push('--input', '-');
+    try {
+      const out = execFileSync('gh', a, { input: init.body || '', encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['pipe', 'pipe', 'pipe'] });
+      if (!out.trim()) return null;
+      try { return JSON.parse(out); } catch { return out; }
+    } catch (e) { die(`GitHub API 失敗：${path}\n${String(e.stderr || e.stdout || e.message).slice(0, 300)}`); }
+  }
   const r = await fetch(`https://api.github.com/repos/${REPO}${path}`, { ...init, headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', ...(init.body ? { 'content-type': 'application/json' } : {}) } });
   if (!r.ok) die(`GitHub API ${r.status}：${path}\n${(await r.text()).slice(0, 300)}`);
   return r.status === 204 ? null : (r.headers.get('content-type') || '').includes('json') ? r.json() : r.text();
