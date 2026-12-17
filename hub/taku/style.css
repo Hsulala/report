@@ -163,3 +163,13 @@ table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:600px}th,td
 @media(max-width:800px){.talk-row,.split-hero{grid-template-columns:1fr}.echo{padding-left:16px}.rankstrip{grid-template-columns:1fr 1fr}.rankstrip div+div{border-left:0;padding-left:0}.rankstrip div:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}.gaprow{grid-template-columns:96px 1fr 54px;gap:8px;font-size:.9rem}.path{grid-template-columns:1fr 1fr;row-gap:18px}.path:before{display:none}.trio,.personas,.arts3{grid-template-columns:1fr}.trio>div+div,.persona+.persona,.arts3 article+article{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px;margin-top:14px}.art-flow{grid-template-columns:1fr}.af-arrow{width:2px;height:26px;margin:8px 0 8px 20px}.af-arrow:after{right:-5px;top:auto;bottom:-6px;border:6px solid transparent;border-top:8px solid var(--gold)}.arts3 h3{min-height:0}}
 @media(prefers-reduced-motion:reduce){.gfill{transform:none}}
 .echo.center{max-width:900px;margin:2.6rem auto 0;text-align:left;font-size:1.08rem}
+
+/* 進度圈上的小鐵壺：沿著進度繞一圈，最後一頁冒熱氣 */
+.orbit{position:absolute;inset:0;transform:rotate(var(--a,0deg));transition:transform .45s cubic-bezier(.3,.7,.3,1);pointer-events:none}
+.kettle{position:absolute;left:50%;top:-7px;width:20px;height:20px;margin-left:-10px;transform:rotate(calc(-1 * var(--a,0deg)));transition:transform .45s cubic-bezier(.3,.7,.3,1);background:#fffaf3;border-radius:50%;display:grid;place-items:center;box-shadow:0 1px 4px #2818092a}
+.kettle svg{width:16px;height:16px;fill:none;stroke:var(--iron);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kettle .steam{stroke:var(--red);opacity:0}
+#ring.done .kettle .steam{animation:steam 1.6s ease-out 2}
+#ring.done .kettle svg{stroke:var(--red)}
+@keyframes steam{0%{opacity:0;transform:translateY(2px)}40%{opacity:1}100%{opacity:0;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.orbit,.kettle{transition:none}#ring.done .kettle .steam{animation:none;opacity:1}}
