@@ -164,12 +164,13 @@ table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:600px}th,td
 @media(prefers-reduced-motion:reduce){.gfill{transform:none}}
 .echo.center{max-width:900px;margin:2.6rem auto 0;text-align:left;font-size:1.08rem}
 
-/* 進度圈上的小鐵壺：沿著進度繞一圈，最後一頁冒熱氣 */
-.orbit{position:absolute;inset:0;transform:rotate(var(--a,0deg));transition:transform .45s cubic-bezier(.3,.7,.3,1);pointer-events:none}
-.kettle{position:absolute;left:50%;top:-7px;width:20px;height:20px;margin-left:-10px;transform:rotate(calc(-1 * var(--a,0deg)));transition:transform .45s cubic-bezier(.3,.7,.3,1);background:#fffaf3;border-radius:50%;display:grid;place-items:center;box-shadow:0 1px 4px #2818092a}
-.kettle svg{width:16px;height:16px;fill:none;stroke:var(--iron);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.kettle .steam{stroke:var(--red);opacity:0}
-#ring.done .kettle .steam{animation:steam 1.6s ease-out 2}
-#ring.done .kettle svg{stroke:var(--red)}
+/* 進度圈：中間一只鐵壺，隨進度由下往上變紅，最後一頁冒熱氣；頁碼在左上角 */
+.navtools #ring{overflow:visible}
+.pot{width:26px;height:26px;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;position:relative;z-index:1}
+.pot-base{stroke:#cbbcab}.pot-on{stroke:var(--red)}.pot-water{fill:#831f1b26;stroke:none}
+#potrect{transition:y .5s ease}
+.pot .steam{stroke:var(--red);opacity:0}
+#ring.done .pot .steam{animation:steam 1.6s ease-out 2 both}
+.badge{position:absolute;left:-6px;top:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--iron);color:#fff;font-size:12px;font-weight:700;line-height:22px;text-align:center;z-index:2;box-shadow:0 0 0 2px #fffaf3}
 @keyframes steam{0%{opacity:0;transform:translateY(2px)}40%{opacity:1}100%{opacity:0;transform:translateY(-3px)}}
-@media(prefers-reduced-motion:reduce){.orbit,.kettle{transition:none}#ring.done .kettle .steam{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#potrect{transition:none}#ring.done .pot .steam{animation:none;opacity:1}}
