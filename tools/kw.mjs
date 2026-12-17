@@ -15,7 +15,8 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const BASE = (process.env.HUB_BASE_URL || 'https://hub.kulalab.app').replace(/\/$/, '');
 const argv = process.argv.slice(2);
@@ -36,7 +37,10 @@ if (opt.help || (!seeds.length && !opt.url)) {
 }
 
 const tokenFile = join(homedir(), '.makarma', 'keyword-research-token');
-const token = (process.env.KEYWORD_RESEARCH_TOKEN || (existsSync(tokenFile) ? readFileSync(tokenFile, 'utf8') : '')).trim();
+// 也讀「簡報」資料夾慣用的 .hub-research-token（目前資料夾或本檔上一層）
+const here = dirname(fileURLToPath(import.meta.url));
+const tokenFiles = [tokenFile, join(process.cwd(), '.hub-research-token'), join(here, '..', '.hub-research-token')];
+const token = (process.env.KEYWORD_RESEARCH_TOKEN || tokenFiles.filter((f) => existsSync(f)).map((f) => readFileSync(f, 'utf8').trim()).find(Boolean) || '').trim();
 const related = Math.max(0, Number(opt.related ?? (seeds.length ? 0 : 30)) || 0);
 const limit = Math.max(50, related + 20 * 5);
 
@@ -48,7 +52,7 @@ async function direct(batch) {
     body: JSON.stringify({ seeds: batch, url: opt.url || undefined, limit, geoId: opt.geo, languageId: opt.lang }),
   });
   const j = await r.json().catch(() => ({}));
-  if (r.status === 403) die('本機權杖不正確（403）。刪掉本機權杖檔即可改走免設定的 GitHub 代查');
+  if (r.status === 403) { console.error('! 本機權杖已失效，改走 GitHub 代查'); return null; }
   if (!r.ok) die(`查詢失敗（HTTP ${r.status}）：${j.error || ''}`);
   return j.ideas || [];
 }
@@ -89,11 +93,14 @@ async function viaActions() {
 }
 
 const all = [];
+let done = false;
 if (token) {
+  done = true;
   const batches = seeds.length ? [] : [[]];
   for (let i = 0; i < seeds.length; i += 20) batches.push(seeds.slice(i, i + 20));
-  for (const b of batches) all.push(...await direct(b));
-} else {
+  for (const b of batches) { const got = await direct(b); if (!got) { done = false; all.length = 0; break; } all.push(...got); }
+}
+if (!done) {
   if (seeds.length > 200) die('一次最多 200 組');
   all.push(...await viaActions());
 }
