@@ -4,10 +4,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---------- 現場討論選項 ---------- */
 const groups={
- goals:['搜「大古」相關問題時，由大古自己回答','鑄鐵壺被更多人看見','接觸幫爸媽挑禮物的子女、企業送禮','清楚知道每篇文章帶來什麼','問 AI 時，回答裡會提到大古','讓門市體驗課有更多人報名'],
+ goals:['搜「大古」相關問題時，由大古自己回答','鑄鐵壺被更多人看見','接觸送禮的人：送家人、送長輩、企業送禮','清楚知道每篇文章帶來什麼','問 AI 時，回答裡會提到大古','讓門市體驗課有更多人報名'],
  seo:['先了解 SEO 到底在做什麼','想比較和現在合作方式的差別','已經有概念，想看具體做法'],
  line:['鑄鐵鍋先','鑄鐵壺先','兩條一起','看數據再決定'],
- buyer:['長輩自己買來用','子女買給爸媽','企業、節日送禮','愛下廚的料理人','喝茶、泡茶的人']
+ buyer:['買給自己家裡用','送給爸媽、長輩','企業、節日送禮','愛下廚的料理人','喝茶、泡茶的人']
 };
 const goalText=[
  '替「大古鑄鐵鍋缺點」「評價」「價格」寫官方說明，把重量、養鍋、保固講清楚。',
@@ -23,12 +23,12 @@ const lineAdvice=[
  {h:'兩條一起',p:'用鍋的大字帶流量，用送禮題目帶壺。文章比例可以先鍋多壺少，再依成效調整。'},
  {h:'看數據再決定',p:'鍋的搜尋量是壺的 31 倍；壺的機會在送禮與泡茶。我們建議以鍋為主、壺搭送禮題目。'}
 ];
-const buyerMap=[0,1,1,0,2];
+const buyerMap=[0,1,1,0,0];
 let state={};try{state=JSON.parse(localStorage.getItem('taku-proposal-v1')||'{}')||{}}catch{}
 const save=()=>{try{localStorage.setItem('taku-proposal-v1',JSON.stringify(state))}catch{}};
 const sel=k=>Array.isArray(state[k])?state[k]:state[k]===undefined?[]:[state[k]];
 const words=k=>sel(k).map(i=>groups[k][i]).filter(Boolean).join('、')||'尚未選擇';
-function showChoices(){$$('[data-group]').forEach(box=>{const g=box.dataset.group,multi=box.dataset.multi==='true';box.innerHTML=groups[g].map((v,i)=>'<label class="choice"><input type="'+(multi?'checkbox':'radio')+'" name="'+g+'" value="'+i+'" '+(sel(g).includes(i)?'checked':'')+'><span>'+v+'</span></label>').join('');box.addEventListener('change',e=>{if(e.target.tagName!=='INPUT')return;state[g]=multi?[...box.querySelectorAll('input:checked')].map(x=>+x.value):+e.target.value;save();if(g==='line'){artSel=state.line===1?1:0;kwFilter=state.line===1?2:state.line===0?1:'all'}if(g==='buyer'&&sel('buyer').length)persona=buyerMap[sel('buyer')[sel('buyer').length-1]];update()})})}
+function showChoices(){$$('[data-group]').forEach(box=>{const g=box.dataset.group,multi=box.dataset.multi==='true';box.innerHTML=groups[g].map((v,i)=>'<label class="choice"><input type="'+(multi?'checkbox':'radio')+'" name="'+g+'" value="'+i+'" '+(sel(g).includes(i)?'checked':'')+'><span>'+v+'</span></label>').join('');box.addEventListener('change',e=>{if(e.target.tagName!=='INPUT')return;state[g]=multi?[...box.querySelectorAll('input:checked')].map(x=>+x.value):+e.target.value;save();if(g==='line'){artSel=state.line===1?1:0;kwFilter=state.line===1?2:state.line===0?1:'all'}update()})})}
 const box=(el,t,h)=>{$(el).innerHTML='<h3>'+t+'</h3>'+h};
 const ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 
@@ -48,28 +48,31 @@ $('#sortkw').onclick=()=>{sort=sort===0?1:sort===1?-1:0;renderKw()};
 
 /* ---------- 三種搜尋者 ---------- */
 const personas=[
- {tab:'長輩自己查',h:'怕重、怕生鏽、怕買貴',worry:'一只鍋七、八千元，買之前一定會先查缺點。',kws:[['大古鑄鐵鍋缺點',1000],['鑄鐵鍋開鍋',1000],['鑄鐵鍋缺點',720],['鑄鐵鍋生鏽',590],['鑄鐵鍋保養',320]],ans:'大古自己寫一篇誠實的「缺點與保養」：每個尺寸多重、出廠已開鍋、生鏽怎麼處理、保固怎麼算，最後邀請到門市體驗課拿拿看。'},
- {tab:'子女幫爸媽挑',h:'想送一份爸媽天天用得到的禮物',worry:'送禮的人不一定懂鍋，但他知道爸媽在意健康、東西要好。',kws:[['結婚禮物',2400],['退休禮物',1000],['喬遷禮物',1000],['送長輩禮物',390],['長輩禮物',170]],ans:'依預算、收禮對象分好的送禮清單，把鐵壺、鍋、客製雷雕和禮盒包裝放進去，結尾接 LINE 詢問。'},
- {tab:'問 AI',h:'「哪個牌子的鑄鐵鍋比較好？」',worry:'越來越多人直接問 Google AI 摘要、ChatGPT，只看整理好的答案。',kws:[['鑄鐵鍋推薦',1600],['鑄鐵鍋品牌',170],['日本鐵壺',210],['南部鐵器',590]],ans:'AI 會照抄網頁上寫清楚的說法。把「陶瓷模鑄造、天然無塗層、台灣製」在官網、購物網、文章寫得一致。'}
+ {tab:'自己要用的人',h:'怕重、怕生鏽、怕買貴',worry:'一只鍋七、八千元，買之前一定會先查缺點。',kws:[['大古鑄鐵鍋缺點',1000],['鑄鐵鍋開鍋',1000],['鑄鐵鍋缺點',720],['鑄鐵鍋生鏽',590],['鑄鐵鍋保養',320]],ans:'大古自己寫一篇誠實的「缺點與保養」：每個尺寸多重、出廠已開鍋、生鏽怎麼處理、保固怎麼算，再邀請到門市體驗課拿拿看。'},
+ {tab:'送禮的人',h:'想送一份天天用得到的禮物',worry:'送禮的人不一定懂鍋，但知道收禮的人在意健康、東西要好。',kws:[['結婚禮物',2400],['退休禮物',1000],['喬遷禮物',1000],['送長輩禮物',390],['長輩禮物',170]],ans:'依預算、收禮對象分好的送禮清單，放進鐵壺、鍋、客製雷雕和禮盒包裝，結尾接 LINE 詢問。'},
+ {tab:'問 AI 的人',h:'「哪個牌子的鑄鐵鍋比較好？」',worry:'越來越多人直接問 AI，只看整理好的答案。',kws:[['鑄鐵鍋推薦',1600],['南部鐵器',590],['日本鐵壺',210],['鑄鐵鍋品牌',170]],ans:'AI 會照抄網頁上寫清楚的說法。把「陶瓷模鑄造、天然無塗層、台灣製」在官網、購物網、文章寫得一致。'}
 ];
-let persona=0;
-function renderPersona(){$('#persona-tabs').innerHTML=personas.map((p,i)=>'<button class="pill" type="button" role="tab" aria-selected="'+(i===persona)+'" data-ps="'+i+'">'+p.tab+'</button>').join('');const p=personas[persona];$('#persona-body').innerHTML='<div><h3>'+p.h+'</h3><p class="worry">'+p.worry+'</p><div class="kwchips">'+p.kws.map(k=>'<span>'+k[0]+'<b>'+fmt(k[1])+'</b></span>').join('')+'</div></div><div class="answer"><div class="tag">大古可以這樣接</div><p>'+p.ans+'</p></div>';$$('[data-ps]').forEach(b=>b.onclick=()=>{persona=+b.dataset.ps;renderPersona()})}
+function renderPersona(){const hi=new Set(sel('buyer').map(i=>buyerMap[i]));$('#personas').innerHTML=personas.map((p,i)=>'<div class="persona'+(hi.has(i)?' on':'')+'"><div class="who">'+p.tab+'</div><h3>'+p.h+'</h3><p class="worry">'+p.worry+'</p><ul class="kwlist">'+p.kws.map(k=>'<li><span>'+k[0]+'</span><b>'+fmt(k[1])+'</b></li>').join('')+'</ul><p class="answer"><b>大古可以這樣接</b>'+p.ans+'</p></div>').join('')}
 
 /* ---------- 文章示意 ---------- */
 const arts=[
- {tab:'鑄鐵鍋',q:'回答「大古鑄鐵鍋缺點」1,000 次／月',t:'大古鑄鐵鍋缺點有哪些？重量、養鍋、價格，買之前一次說清楚',o:['各尺寸實際重量，誰適合哪一只','出廠已開鍋：日常洗、烘、上油三步驟','生鏽了怎麼辦、保固怎麼算','和琺瑯鍋、不沾鍋比使用年限'],n:'下一步：竹北店、台北旗艦店體驗課 → 商品頁'},
- {tab:'鑄鐵壺',q:'回答「南部鐵器」590、「日本鐵壺」210 次／月',t:'南部鐵器是什麼？日本鐵壺和台灣鑄鐵壺怎麼選',o:['南部鐵器的由來','內壁有沒有塗層，差在哪','容量、壺型怎麼挑','開壺與日常保養'],n:'下一步：大古鑄鐵壺系列 → 門市品茶課'},
- {tab:'送禮',q:'回答「退休禮物」1,000、「送長輩禮物」390 次／月',t:'退休禮物送什麼？送長輩、送主管的實用清單',o:['挑退休禮物的三個原則','依預算分好的選擇','天天用得到：鐵壺與鍋','刻上名字：客製雷雕'],n:'下一步：客製化服務 → LINE 詢問'}
+ {tab:'鑄鐵鍋',k:'大古鑄鐵鍋缺點',v:1000,also:'鑄鐵鍋缺點 720・鑄鐵鍋生鏽 590',t:'大古鑄鐵鍋缺點有哪些？重量、養鍋、價格，買之前一次說清楚',o:['各尺寸實際重量，誰適合哪一只','出廠已開鍋：日常洗、烘、上油三步驟','生鏽了怎麼辦、保固怎麼算','和琺瑯鍋、不沾鍋比使用年限'],n:['竹北店、台北旗艦店體驗課','對應尺寸的商品頁','LINE 詢問']},
+ {tab:'鑄鐵壺',k:'南部鐵器',v:590,also:'鐵壺 390・日本鐵壺 210',t:'南部鐵器是什麼？日本鐵壺和台灣鑄鐵壺怎麼選',o:['南部鐵器的由來','內壁有沒有塗層，差在哪','容量、壺型怎麼挑','開壺與日常保養'],n:['鑄鐵壺系列頁','門市品茶課','LINE 詢問']},
+ {tab:'送禮',k:'退休禮物',v:1000,also:'喬遷禮物 1,000・送長輩禮物 390',t:'退休禮物送什麼？送家人、送主管的實用清單',o:['挑退休禮物的三個原則','依預算分好的選擇','天天用得到：鐵壺與鍋','刻上名字：客製雷雕'],n:['客製化服務頁','禮盒商品頁','LINE 詢問']}
 ];
 let artSel=0;
-function renderArticle(){$('#article-tabs').innerHTML=arts.map((a,i)=>'<button class="pill" type="button" aria-pressed="'+(i===artSel)+'" data-art="'+i+'">'+a.tab+'</button>').join('');const a=arts[artSel];$('#article-example').innerHTML='<div class="q">'+a.q+'</div><h3>'+a.t+'</h3><ol>'+a.o.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="next">'+a.n+'</div>';$$('[data-art]').forEach(b=>b.onclick=()=>{artSel=+b.dataset.art;renderArticle()})}
+function renderArticle(){$('#article-tabs').innerHTML=arts.map((a,i)=>'<button class="pill" type="button" aria-pressed="'+(i===artSel)+'" data-art="'+i+'">'+a.tab+'</button>').join('');const a=arts[artSel];$('#article-example').innerHTML='<div class="af-search"><div class="step-label">他搜尋</div><div class="af-kw">'+a.k+'</div><div class="af-vol">'+fmt(a.v)+'<small> 次／月</small></div><p class="small">同一篇也接住：'+a.also+'</p></div><div class="af-arrow" aria-hidden="true"></div><div class="af-page"><div class="step-label">讀到大古的文章</div><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>taku-art.com/life/…</span></div><div class="browser-body"><h3>'+a.t+'</h3><ol>'+a.o.map(x=>'<li>'+x+'</li>').join('')+'</ol></div></div></div><div class="af-arrow" aria-hidden="true"></div><div class="af-next"><div class="step-label">再帶他去</div>'+a.n.map(x=>'<div class="af-dest">'+x+'</div>').join('')+'</div>';$$('[data-art]').forEach(b=>b.onclick=()=>{artSel=+b.dataset.art;renderArticle()})}
+
+/* ---------- 缺口長條 ---------- */
+const gaps=[['鑄鐵鍋',12100,1],['鐵鍋推薦',2400,0],['鑄鐵鍋推薦',1600,1],['退休禮物',1000,0],['鑄鐵鍋開鍋',1000,0],['鐵鍋開鍋',880,0],['鑄鐵鍋煮飯',880,1],['鑄鐵鍋生鏽',590,0],['南部鐵器',590,0],['鑄鐵壺',390,1],['送長輩禮物',390,0]];
+function renderGaps(){const max=2600;$('#gapchart').innerHTML=gaps.map((g,i)=>'<div class="gaprow '+(g[2]?'have':'miss')+'" style="--d:'+(i*.05)+'s"><span class="gk">'+g[0]+'</span><div class="gtrack"><div class="gfill" style="width:'+Math.min(100,g[1]/max*100)+'%"></div>'+(g[1]>max?'<span class="gcut">⋯</span>':'')+'</div><b>'+fmt(g[1])+'</b></div>').join('')}
 
 /* ---------- 方案（金額由瑪卡鎷確認後填入 total） ---------- */
 const planData=[{year:1,months:12,articles:null,total:null,terms:12},{year:2,months:24,articles:null,total:null,terms:24},{year:3,months:36,articles:null,total:null,terms:24}];
 function renderPlans(){$('#plans').innerHTML=planData.map((p,i)=>{const has=p.total!=null;return '<label class="plan"><div class="plan-title"><input type="radio" name="plan" value="'+i+'" '+(state.plan===i?'checked':'')+'>'+p.year+' 年合作</div><div class="price">'+(has?fmt(Math.round(p.total/p.terms))+' <small>元／期</small>':'<small>金額另附</small>')+'</div><div class="small">'+(has?p.terms+' 期零利率（每期付款）':'最多 '+p.terms+' 期零利率')+'</div><dl><div><dt>合約總價</dt><dd>'+(has?'NT$ '+fmt(p.total):'—')+'</dd></div><div><dt>服務期間</dt><dd>'+p.months+' 個月</dd></div><div><dt>SEO 文章</dt><dd>'+(p.articles?p.articles+' 篇':'—')+'</dd></div><div><dt>平均每月投入<br>（按服務期間攤算）</dt><dd>'+(has?'NT$ '+fmt(Math.round(p.total/p.months)):'—')+'</dd></div></dl></label>'}).join('');$$('input[name=plan]').forEach(x=>x.onchange=()=>{state.plan=+x.value;save();update()})}
 
 function update(){
- const gs=sel('goals');box('#goal-result','接下來會特別談',gs.length?ul(gs.map(i=>goalText[i])):'選好之後，這裡會列出後面要特別談的重點。');
+ const gs=sel('goals');box('#goal-result','接下來會特別談',gs.length?ul(gs.map(i=>goalText[i])):'<p>選好之後，這裡會列出後面要特別談的重點。</p>');
  if(state.seo!==undefined)$('#goal-result').innerHTML+='<p class="small" style="margin-top:8px">'+seoText[state.seo]+'</p>';
  const L=state.line;const bs=sel('buyer');
  box('#line-result',L===undefined?'選一條品線':lineAdvice[L].h,(L===undefined?'<p>選好之後，第 9 頁的建議、第 10 頁的關鍵字、第 12 頁的文章會跟著換。</p>':'<p>'+lineAdvice[L].p+'</p>')+(bs.length?'<p class="small">主要客人：'+bs.map(i=>groups.buyer[i]).join('、')+'</p>':''));
@@ -93,14 +96,14 @@ function drawChart(key){const d=cases[key],n=d.m.length,w=900,h=250,L=58,R=66,T=
  const root=$('#chart-'+key);root.innerHTML='<div class="stats"><div class="stat"><b>'+fmt(tc)+'</b><span>累積自然點擊</span></div><div class="stat"><b>'+fmt(te)+'</b><span>累積搜尋曝光</span></div><div class="stat"><b>'+fmt(d.c[0])+' → '+fmt(peak)+'</b><span>每月點擊，第一個月 → 最高</span></div></div><div class="chartwrap"><div class="legend"><span><i></i>自然點擊（左軸／次）</span><span><i class="steel"></i>搜尋曝光（右軸／次）</span><span>'+d.period+'</span></div>'+s+'<div class="chartselect"><label>查看月份 <select>'+d.m.map((m,i)=>'<option value="'+i+'" '+(i===last?'selected':'')+'>'+m+'</option>').join('')+'</select></label><span class="md"></span></div></div>';
  const se=root.querySelector('select');const show=i=>{se.value=i;root.querySelector('.md').innerHTML='自然點擊 <b>'+fmt(d.c[i])+'</b>　｜　搜尋曝光 <b>'+fmt(d.e[i])+'</b>'};se.onchange=()=>show(+se.value);root.querySelectorAll('circle').forEach(c=>{c.onclick=()=>show(+c.dataset.i);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(+c.dataset.i)}}});show(last)}
 
-showChoices();drawChart('wan');drawChart('shan');
+showChoices();renderGaps();drawChart('wan');drawChart('shan');
 if(state.line!==undefined){artSel=state.line===1?1:0;kwFilter=state.line===1?2:state.line===0?1:'all'}
 update();
 $$('.vs-col.miss li').forEach((li,i)=>li.style.setProperty('--i',i));
 $('#notes').value=state.notes||'';$('#notes').addEventListener('input',e=>{state.notes=e.target.value;save()});
 let tt,ct;const toast=t=>{$('#toast').textContent=t;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,2200)};
 $('#copy').onclick=async()=>{const pairs=Array.from($('#summary').children).map(r=>[r.querySelector('b').textContent,r.querySelector('span').textContent]);const txt='大古鑄鐵｜今日討論摘要\n\n'+pairs.map(([k,v],i)=>'①②③④⑤⑥'[i]+' '+k+'：'+v).join('\n')+'\n\n▍補充\n'+(state.notes||'無')+'\n\n瑪卡鎷網路行銷　徐昀　0903-966225';const ok=()=>{const b=$('#copy');b.classList.add('copied');clearTimeout(ct);ct=setTimeout(()=>b.classList.remove('copied'),1600)};try{await navigator.clipboard.writeText(txt);ok()}catch{const ta=document.createElement('textarea');ta.value=txt;document.body.append(ta);ta.select();const r=document.execCommand('copy');ta.remove();r?ok():toast('無法複製')}};
-$('#reset').onclick=()=>{state={};save();$$('[data-group] input').forEach(i=>i.checked=false);$('#notes').value='';kwFilter='all';artSel=0;persona=0;update();toast('已清除本次選擇')};
+$('#reset').onclick=()=>{state={};save();$$('[data-group] input').forEach(i=>i.checked=false);$('#notes').value='';kwFilter='all';artSel=0;update();toast('已清除本次選擇')};
 
 /* ---------- 翻頁、目錄、全螢幕 ---------- */
 const slides=$$('.slide');let cur=0,demo=false;const menu=$('#menu');let mf;
