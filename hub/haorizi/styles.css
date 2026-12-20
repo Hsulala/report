@@ -427,3 +427,10 @@ h1,h2{font-family:var(--font);font-weight:800;letter-spacing:.01em}
 .cs-ch h4{margin:0 0 4px;font-size:15px;color:var(--navy)}.cs-ch svg{width:100%;height:auto;display:block}.cs-ch+.cs-ch{margin-top:10px}
 @media(max-width:860px){.case13{grid-template-columns:1fr;padding:18px}.cs-st b{font-size:20px}}
 @media(prefers-reduced-motion:no-preference){.cs-ch .ln{stroke-dasharray:1400;stroke-dashoffset:1400;animation:lnd 1.2s .2s ease forwards}@keyframes lnd{to{stroke-dashoffset:0}}}
+
+/* 2026-12-20 右下角小型懸浮分頁切換：提案簡報／關鍵字群集 */
+.sw{position:fixed;right:88px;bottom:29px;z-index:30;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 6px 20px rgba(43,70,39,.25);font-size:14px}
+.sw a{display:flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;color:var(--navy);text-decoration:none}
+.sw a[aria-current]{background:var(--navy);color:#fff}
+.sw a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (max-width:860px){.sw{right:74px;bottom:18px;font-size:13px}.sw a{padding:0 10px}}
