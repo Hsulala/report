@@ -434,3 +434,9 @@ h1,h2{font-family:var(--font);font-weight:800;letter-spacing:.01em}
 .sw a[aria-current]{background:var(--navy);color:#fff}
 .sw a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (max-width:860px){.sw{right:74px;bottom:18px;font-size:13px}.sw a{padding:0 10px}}
+
+/* 在客戶專區裡由專區提供右下角切換，簡報自己的切換隱藏，頁碼鈕上移避開 */
+body.embedded .sw{display:none}
+body.embedded .pg{bottom:76px}
+body.embedded .toc{bottom:140px}
+@media (max-width:860px){body.embedded .pg{bottom:70px}}
