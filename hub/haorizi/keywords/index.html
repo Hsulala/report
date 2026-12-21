@@ -8,118 +8,91 @@
 :root{--bg:#FBF7EA;--ink:#2A2B22;--mut:#6A6B58;--line:#E4DAC2;--card:#fff;--gold:#B8741A;--gsoft:#F7EAC9;--leaf:#2B4627}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;overflow-x:clip}
-body>header{background:var(--gsoft);padding:28px 20px 22px}
-.w{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0 0 8px;font-weight:700}
-header p{margin:0;color:var(--mut);max-width:70ch}
-.src{font-size:13px;margin-top:8px}
-nav{display:flex;gap:8px;overflow-x:auto;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
-nav button{flex:none}
-button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;min-height:44px}
+.w{max-width:1560px;margin:0 auto;padding-inline:clamp(16px,3vw,40px)}
+.top{background:var(--gsoft);padding-block:24px 18px}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 8px;font-weight:700}
+.src{margin:0;font-size:13px;color:var(--mut)}
+.bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+#nav{display:flex;gap:8px;overflow-x:auto;padding-block:12px}
+#nav button{flex:none}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;min-height:44px}
 button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
-button:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;padding:20px}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+main.w{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;padding-block:20px 100px}
+@media(max-width:960px){main.w{grid-template-columns:minmax(0,1fr)}}
 .ch{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
 .ch h2{margin:0;font-size:22px}
 .ch span{color:var(--mut);font-size:14px}
 .desc{margin:0 0 14px;color:var(--mut);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
 .k{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;position:relative}
 .k input{position:absolute;opacity:0}
 .k b{font-size:17px;font-weight:500;padding-right:22px}
 .k i{font-style:normal;font-size:13px;color:var(--mut)}
-.k .v{font-size:22px;font-weight:700;color:var(--ink)}
+.k .v{font-size:22px;font-weight:700}
+.k em{font-style:normal;font-size:12px;color:var(--gold);font-weight:700}
 .k:has(input:checked){border-color:var(--gold);background:var(--gsoft)}
 .k:has(input:checked)::after{content:"";position:absolute;top:12px;right:12px;width:16px;height:16px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")}
-aside{position:sticky;top:84px;align-self:start;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);max-height:calc(100vh - 100px);overflow:auto}
-@media(max-width:900px){aside{position:static;max-height:none}}
-aside h2{margin:0;font-size:20px}
-.sum{display:flex;gap:20px;margin:10px 0 14px}
+.k.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{box-shadow:0 0 0 4px var(--gold)}100%{box-shadow:none}}
+section{margin-bottom:30px}
+aside{position:sticky;top:84px;align-self:start;display:grid;gap:16px;max-height:calc(100vh - 100px);overflow:auto;padding-bottom:4px}
+@media(max-width:960px){aside{position:static;max-height:none}}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.box h2{margin:0 0 8px;font-size:19px}
+.look form{display:flex;gap:8px}
+.look input,.look select{flex:1;font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.look button.go{background:var(--leaf);border-color:var(--leaf);color:#fff;flex:none}
+.lr{margin-top:12px;padding:12px;border-radius:12px;background:var(--gsoft)}
+.lr h3{margin:0 0 6px;font-size:18px}
+.lr .nums{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.lr .nums strong{display:block;font-size:20px;color:var(--ink)}
+.lr .add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.lr .add select{min-width:160px}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.sum{display:flex;gap:20px;margin:6px 0 10px}
 .sum div{font-size:13px;color:var(--mut)}.sum strong{display:block;font-size:26px;color:var(--ink)}
 .sel{border-top:1px solid var(--line);padding:12px 0}
-.sel header{all:unset;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sel .hd{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .sel small{color:var(--mut);font-size:13px}
 .sel .x{min-height:36px;padding:4px 12px;font-size:13px}
-textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;margin-top:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;min-height:56px}
-.copy{width:100%;background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:700;margin-top:6px}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;margin-top:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;min-height:56px}
+.copy{width:100%;background:var(--leaf);border-color:var(--leaf);color:#fff;font-weight:700;margin-top:10px}
 .empty{color:var(--mut);font-size:15px}
 .msg{font-size:13px;color:var(--leaf);min-height:20px;margin-top:6px}
-.gnote{margin-top:12px}
-.gnote label{font-size:14px;color:var(--mut)}
-section{margin-bottom:30px}
-.sw{top:auto;border:0;overflow:visible;position:fixed;right:22px;bottom:22px;z-index:40;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 6px 20px rgba(43,70,39,.25);font-size:14px}
+.sw{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 6px 20px rgba(43,70,39,.25);font-size:14px}
 .sw a{display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;color:var(--leaf);text-decoration:none}
 .sw a[aria-current]{background:var(--leaf);color:#fff}
-main{padding-bottom:90px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body.embedded .sw{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="w">
+<header class="top"><div class="w">
 <h1>好日籽 購物頁關鍵字群集</h1>
-<p>首頁已經在承接「苦茶油」，這裡整理購物頁與延伸主題可以做的字。勾選想做的字，在右邊備註寫下要強調的重點或方向，再一鍵複製給 PM。</p>
-<p class="src">資料：Google Ads 關鍵字規劃工具，台灣／繁體中文，2026-12-20 查詢。月搜尋量為平均值，出價為頁首出價上限（NT$）。</p>
+<p class="src">Google Ads 關鍵字規劃工具，台灣／繁體中文，2026-12-20 查詢。月搜尋量為平均值，出價為頁首出價上限（NT$）。</p>
 </div></header>
-<nav id="nav" aria-label="分類"></nav>
+<div class="bar"><div class="w"><nav id="nav" aria-label="分類"></nav></div></div>
 <main class="w">
-<div id="list"></div>
-<aside aria-label="已選關鍵字">
+<div id="list"><p class="empty">載入中…</p></div>
+<aside aria-label="查詢與已選關鍵字">
+<div class="box look">
+<h2>查關鍵字</h2>
+<form id="lookForm"><input id="lookKw" type="search" maxlength="40" placeholder="輸入一組關鍵字" autocomplete="off" aria-label="要查詢的關鍵字"><button class="go" id="lookGo" type="submit">查詢</button></form>
+<div id="lookStatus" class="note" role="status" aria-live="polite"></div>
+<div id="lookResult"></div>
+</div>
+<div class="box">
 <h2>已選關鍵字</h2>
 <div class="sum"><div><strong id="cnt">0</strong>組</div><div><strong id="tot">0</strong>合計月搜尋量</div></div>
 <div id="sel"></div>
-<div class="gnote"><label for="gnote">整體備註（給 PM 的摘要）</label><textarea id="gnote" placeholder="例如：客戶最在意功效字，先排空腹喝與胃食道逆流"></textarea></div>
+<label for="gnote" class="note">整體備註（給 PM 的摘要）</label>
+<textarea id="gnote" placeholder="例如：客戶最在意功效字，先排空腹喝與胃食道逆流"></textarea>
 <button class="copy" id="copy" type="button">複製給 PM</button>
 <div class="msg" id="msg" role="status"></div>
+<p class="note" id="saveStatus"></p>
+</div>
 </aside>
 </main>
 <nav class="sw" aria-label="提案分頁"><a href="../index.html">提案簡報</a><a href="index.html" aria-current="page">關鍵字群集</a></nav>
-<script>
-const G=[{"id": "buy", "name": "購物頁主攻", "desc": "想買、比價、找品牌的人", "kws": [["茶油", 3600, 7.31, "中"], ["苦茶油推薦", 1900, 7.82, "高"], ["苦茶油價格", 1000, 4.34, "高"], ["茶籽油", 720, 7.12, "高"], ["冷壓苦茶油", 320, 7.93, "高"], ["有機苦茶油", 210, 10.88, "高"], ["小果苦茶油", 210, 20.16, "高"], ["台灣苦茶油推薦", 210, 5.21, "高"], ["台灣苦茶油", 170, 14.82, "高"], ["冷壓初榨苦茶油", 140, 10.91, "高"], ["茶籽油價格", 140, 7.06, "高"], ["苦茶油禮盒", 110, 20.19, "高"], ["梅山茶油", 110, 10.06, "中"], ["苦茶油品牌", 70, 9.01, "高"]]}, {"id": "eff", "name": "功效與禁忌", "desc": "想了解苦茶油好處與注意事項的人", "kws": [["苦茶油功效", 8100, 19.08, "低"], ["苦茶油缺點", 1900, 15.09, "低"], ["苦茶油禁忌", 1900, 11.49, "低"], ["苦茶油的功效", 1300, 19.99, "低"], ["苦茶油的功效與禁忌", 880, 11.14, "低"], ["茶油功效", 480, 16.09, "低"], ["喝苦茶油的好處", 390, 20.11, "低"], ["苦茶油的好處", 320, 20.12, "低"], ["苦茶油好處", 170, null, "低"], ["苦茶油omega", 140, 33.57, "低"], ["苦茶油 膽固醇", 50, null, "低"]]}, {"id": "gut", "name": "腸胃與空腹喝", "desc": "在意腸胃、想空腹喝的人", "kws": [["空腹喝苦茶油功效", 1600, 18.76, "低"], ["苦茶油胃食道逆流", 320, 19.59, "低"], ["空腹喝苦茶油", 210, null, "低"], ["空腹喝苦茶油的好處", 210, null, "低"], ["早上空腹喝苦茶油", 170, null, "低"], ["苦茶油功效胃食道逆流", 170, 17.71, "低"], ["喝苦茶油", 170, null, "低"], ["苦茶油 胃", 70, null, "低"], ["苦茶油 便秘", 40, null, "低"], ["苦茶油 胃潰瘍", 30, null, "低"]]}, {"id": "cook", "name": "料理情境", "desc": "找食譜與吃法的人", "kws": [["苦茶油雞", 2400, null, "低"], ["苦茶油麵線", 590, 89.38, "低"], ["苦茶油料理", 590, null, "低"], ["乾煸苦茶油雞", 260, null, "低"], ["苦茶油 炒菜", 170, null, "低"], ["苦茶油怎麼吃", 90, null, "低"], ["苦茶油拌麵線", 90, null, "低"], ["苦茶油煎蛋", 90, null, "低"], ["苦茶油食譜", 50, null, "低"], ["苦茶油拌飯", 50, null, "低"]]}, {"id": "olive", "name": "橄欖油與用油比較", "desc": "在挑橄欖油或其他食用油的人", "kws": [["橄欖油推薦", 6600, 15.08, "高"], ["特級初榨橄欖油", 3600, 18.56, "高"], ["冷壓初榨橄欖油", 2900, 12.94, "高"], ["橄欖油功效", 1900, 7.33, "低"], ["食用油推薦", 1000, 6.86, "中"], ["橄欖油 發煙點", 480, 0.61, "低"], ["橄欖油 炒菜", 390, 4.64, "低"], ["玄米油發煙點", 320, null, "低"], ["好油推薦", 320, 10.36, "高"], ["苦茶油 發煙點", 260, null, "低"], ["發煙點高的油", 210, 23.62, "低"], ["發煙點", 210, null, "低"], ["健康油推薦", 90, 11.4, "高"], ["健康食用油", 50, 3.9, "低"]]}, {"id": "skin", "name": "肌膚與清潔", "desc": "找苦茶粕、天然清潔與保養用法的人", "kws": [["苦茶粕", 720, 1.28, "低"], ["苦茶油皮膚功效", 210, 15.55, "低"], ["苦茶粉", 210, 3.06, "低"], ["苦茶粕 用途", 110, null, "低"], ["苦茶油可以擦臉嗎", 70, 14.96, "低"], ["苦茶粉 洗碗", 50, 4.84, "中"], ["苦茶油 洗髮精", 40, 20.17, "中"], ["苦茶油 擦臉", 40, 15.12, "低"]]}, {"id": "more", "name": "其他油品與送禮", "desc": "黑麻油、南瓜籽油與送禮", "kws": [["黑麻油", 1600, 5.75, "高"], ["黑麻油推薦", 390, 4.07, "中"], ["黑麻油功效", 390, 16.14, "低"], ["胡麻油", 1000, 4.84, "中"], ["坐月子吃什麼", 720, 25.25, "中"], ["南瓜籽油", 3600, 38.4, "高"], ["南瓜籽油功效", 1600, 17.66, "高"], ["健康禮盒", 390, 35.28, "高"], ["長輩禮物", 170, 20.53, "高"], ["伴手禮推薦", 6600, 26.69, "高"], ["麻油雞", 110000, 22.29, "低"]]}];{
-const KEY='teaseed-kw-v1',$=i=>document.getElementById(i);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>n==null?'—':Number(n).toLocaleString('zh-TW');
-const all={};G.forEach(g=>g.kws.forEach(k=>all[k[0]]={kw:k[0],vol:k[1],hi:k[2],comp:k[3],g:g.name}));
-let S={picked:[],notes:{},gnote:'',tab:'all'};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-function start(d){
- let st=d&&d.picked?d:null;
- if(!st){try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
- if(st)S={...S,...st,picked:(st.picked||[]).filter(k=>all[k])};
- $('gnote').value=S.gnote||'';
- render();
-}
-function nav(){
- const tabs=[['all','全部'],...G.map(g=>[g.id,g.name])];
- $('nav').innerHTML=tabs.map(([id,n])=>`<button type="button" data-t="${id}" aria-pressed="${S.tab===id}">${esc(n)}</button>`).join('');
-}
-function list(){
- $('list').innerHTML=G.filter(g=>S.tab==='all'||S.tab===g.id).map(g=>{
-  const sum=g.kws.reduce((a,k)=>a+(k[1]||0),0);
-  return `<section><div class="ch"><h2>${esc(g.name)}</h2><span>${g.kws.length} 組・合計 ${fmt(sum)}</span></div><p class="desc">${esc(g.desc)}</p><div class="grid">${g.kws.map(k=>`<label class="k"><input type="checkbox" value="${esc(k[0])}" ${S.picked.includes(k[0])?'checked':''}><b>${esc(k[0])}</b><span class="v">${fmt(k[1])}</span><i>出價 ${k[2]==null?'—':'NT$'+k[2]}・競爭${esc(k[3]||'—')}</i></label>`).join('')}</div></section>`;
- }).join('');
-}
-function side(){
- const p=S.picked.map(k=>all[k]);
- $('cnt').textContent=p.length;
- $('tot').textContent=fmt(p.reduce((a,k)=>a+(k.vol||0),0));
- $('sel').innerHTML=p.length?p.map(k=>`<div class="sel"><header><div><b>${esc(k.kw)}</b><br><small>${esc(k.g)}・月搜 ${fmt(k.vol)}</small></div><button type="button" class="x" data-rm="${esc(k.kw)}">移除</button></header><textarea data-n="${esc(k.kw)}" aria-label="${esc(k.kw)} 備註" placeholder="備註：要強調的重點或內容方向">${esc(S.notes[k.kw]||'')}</textarea></div>`).join(''):'<p class="empty">從左邊勾選關鍵字，這裡就會出現，並可寫備註。</p>';
-}
-function render(){nav();list();side()}
-$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=b.dataset.t;save();nav();list()});
-$('list').addEventListener('change',e=>{const k=e.target.value;if(!k)return;S.picked=e.target.checked?[...S.picked,k]:S.picked.filter(x=>x!==k);save();side()});
-$('sel').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;S.picked=S.picked.filter(x=>x!==b.dataset.rm);save();list();side()});
-$('sel').addEventListener('input',e=>{const k=e.target.dataset.n;if(k==null)return;S.notes[k]=e.target.value;save()});
-$('gnote').addEventListener('input',e=>{S.gnote=e.target.value;save()});
-$('copy').addEventListener('click',async()=>{
- const p=S.picked.map(k=>all[k]);
- if(!p.length){$('msg').textContent='還沒有勾選關鍵字';return}
- const lines=['【好日籽 購物頁關鍵字】',`共 ${p.length} 組・合計月搜尋量 ${fmt(p.reduce((a,k)=>a+(k.vol||0),0))}`];
- if(S.gnote.trim())lines.push('','整體備註：'+S.gnote.trim());
- G.forEach(g=>{const ks=p.filter(k=>k.g===g.name);if(!ks.length)return;lines.push('',`▸ ${g.name}`);ks.forEach(k=>{lines.push(`・${k.kw}｜月搜 ${fmt(k.vol)}｜出價 ${k.hi==null?'—':'NT$'+k.hi}`+((S.notes[k.kw]||'').trim()?`\n　備註：${S.notes[k.kw].trim()}`:''))})});
- lines.push('','資料：Google Ads 關鍵字規劃工具，台灣／繁體中文，2026-12-20');
- try{await navigator.clipboard.writeText(lines.join('\n'));$('msg').textContent='已複製，可以直接貼給 PM'}catch(e){$('msg').textContent='瀏覽器不允許複製，請再按一次'}
-});
-addEventListener('claude:export',e=>e.detail.setRows('#list',Object.values(all).map(k=>({'分類':k.g,'關鍵字':k.kw,'月搜尋量':fmt(k.vol),'出價上限':k.hi==null?'—':'NT$'+k.hi,'已選':S.picked.includes(k.kw)?'是':'','備註':S.notes[k.kw]||''}))));
-window.claude?.hot?.snapshot?.(()=>S);
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-}
-</script></body></html>
+<script src="app.js?v=20261221"></script>
+</body></html>

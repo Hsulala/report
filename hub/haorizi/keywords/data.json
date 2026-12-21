@@ -1,0 +1,1282 @@
+{
+"meta": {
+"client": "好日籽",
+"updated": "2026-12-20",
+"status": "購物頁關鍵字群集候選，非正式題庫",
+"lookupEnabled": true,
+"ads": {
+"source": "Google Ads Keyword Planner API",
+"queried": "2026-12-20",
+"geoId": "2158",
+"languageId": "1018",
+"network": "GOOGLE_SEARCH",
+"currency": "TWD"
+}
+},
+"pool": [
+{
+"id": "hz-00",
+"keyword": "苦茶油",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 18100,
+"hi": 14.26,
+"low": 0.9,
+"comp": "高",
+"compIndex": 85,
+"closeVariants": [
+"苦茶油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-01",
+"keyword": "茶油",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 3600,
+"hi": 7.31,
+"low": 0.63,
+"comp": "中",
+"compIndex": 51,
+"closeVariants": [
+"茶油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-02",
+"keyword": "苦茶油推薦",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 1900,
+"hi": 7.82,
+"low": 0.4,
+"comp": "高",
+"compIndex": 100,
+"closeVariants": [
+"苦茶油推薦"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-03",
+"keyword": "苦茶油價格",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 1000,
+"hi": 4.34,
+"low": 0.51,
+"comp": "高",
+"compIndex": 91,
+"closeVariants": [
+"苦茶油價格"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-04",
+"keyword": "茶籽油",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 720,
+"hi": 7.12,
+"low": 1.27,
+"comp": "高",
+"compIndex": 69,
+"closeVariants": [
+"茶籽油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-05",
+"keyword": "冷壓苦茶油",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 320,
+"hi": 7.93,
+"low": 0.62,
+"comp": "高",
+"compIndex": 93,
+"closeVariants": [
+"冷壓苦茶油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-06",
+"keyword": "有機苦茶油",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 210,
+"hi": 10.88,
+"low": 1.12,
+"comp": "高",
+"compIndex": 100,
+"closeVariants": [
+"有機苦茶油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-07",
+"keyword": "小果苦茶油",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 210,
+"hi": 20.16,
+"low": 1.22,
+"comp": "高",
+"compIndex": 100,
+"closeVariants": [
+"小果苦茶油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-08",
+"keyword": "台灣苦茶油推薦",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 210,
+"hi": 5.21,
+"low": 0.4,
+"comp": "高",
+"compIndex": 77,
+"closeVariants": [
+"台灣苦茶油推薦"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-09",
+"keyword": "台灣苦茶油",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 170,
+"hi": 14.82,
+"low": 0.78,
+"comp": "高",
+"compIndex": 95,
+"closeVariants": [
+"台灣苦茶油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-10",
+"keyword": "冷壓初榨苦茶油",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 140,
+"hi": 10.91,
+"low": 1.26,
+"comp": "高",
+"compIndex": 100,
+"closeVariants": [
+"冷壓初榨苦茶油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-11",
+"keyword": "茶籽油價格",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 140,
+"hi": 7.06,
+"low": 0.59,
+"comp": "高",
+"compIndex": 73,
+"closeVariants": [
+"茶籽油價格"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-12",
+"keyword": "苦茶油禮盒",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 110,
+"hi": 20.19,
+"low": 3.52,
+"comp": "高",
+"compIndex": 100,
+"closeVariants": [
+"苦茶油禮盒"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-13",
+"keyword": "梅山茶油",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 110,
+"hi": 10.06,
+"low": 1.27,
+"comp": "中",
+"compIndex": 55,
+"closeVariants": [
+"梅山茶油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-14",
+"keyword": "苦茶油品牌",
+"group": "購物頁主攻",
+"groupDesc": "想買、比價、找品牌的人",
+"vol": 70,
+"hi": 9.01,
+"low": 0.36,
+"comp": "高",
+"compIndex": 85,
+"closeVariants": [
+"苦茶油品牌"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-15",
+"keyword": "苦茶油功效",
+"group": "功效與禁忌",
+"groupDesc": "想了解苦茶油好處與注意事項的人",
+"vol": 8100,
+"hi": 19.08,
+"low": 0.32,
+"comp": "低",
+"compIndex": 21,
+"closeVariants": [
+"苦茶油功效"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-16",
+"keyword": "苦茶油缺點",
+"group": "功效與禁忌",
+"groupDesc": "想了解苦茶油好處與注意事項的人",
+"vol": 1900,
+"hi": 15.09,
+"low": 0.27,
+"comp": "低",
+"compIndex": 6,
+"closeVariants": [
+"苦茶油缺點"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-17",
+"keyword": "苦茶油禁忌",
+"group": "功效與禁忌",
+"groupDesc": "想了解苦茶油好處與注意事項的人",
+"vol": 1900,
+"hi": 11.49,
+"low": 0.2,
+"comp": "低",
+"compIndex": 3,
+"closeVariants": [
+"苦茶油禁忌"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-18",
+"keyword": "苦茶油的功效",
+"group": "功效與禁忌",
+"groupDesc": "想了解苦茶油好處與注意事項的人",
+"vol": 1300,
+"hi": 19.99,
+"low": 0.34,
+"comp": "低",
+"compIndex": 25,
+"closeVariants": [
+"苦茶油的功效"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-19",
+"keyword": "苦茶油的功效與禁忌",
+"group": "功效與禁忌",
+"groupDesc": "想了解苦茶油好處與注意事項的人",
+"vol": 880,
+"hi": 11.14,
+"low": 0.21,
+"comp": "低",
+"compIndex": 9,
+"closeVariants": [
+"苦茶油的功效與禁忌"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-20",
+"keyword": "茶油功效",
+"group": "功效與禁忌",
+"groupDesc": "想了解苦茶油好處與注意事項的人",
+"vol": 480,
+"hi": 16.09,
+"low": 0.27,
+"comp": "低",
+"compIndex": 14,
+"closeVariants": [
+"茶油功效"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-21",
+"keyword": "喝苦茶油的好處",
+"group": "功效與禁忌",
+"groupDesc": "想了解苦茶油好處與注意事項的人",
+"vol": 390,
+"hi": 20.11,
+"low": 0.28,
+"comp": "低",
+"compIndex": 8,
+"closeVariants": [
+"喝苦茶油的好處"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-22",
+"keyword": "苦茶油的好處",
+"group": "功效與禁忌",
+"groupDesc": "想了解苦茶油好處與注意事項的人",
+"vol": 320,
+"hi": 20.12,
+"low": 0.21,
+"comp": "低",
+"compIndex": 18,
+"closeVariants": [
+"苦茶油的好處"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-23",
+"keyword": "苦茶油好處",
+"group": "功效與禁忌",
+"groupDesc": "想了解苦茶油好處與注意事項的人",
+"vol": 170,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 6,
+"closeVariants": [
+"苦茶油好處"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-24",
+"keyword": "苦茶油omega",
+"group": "功效與禁忌",
+"groupDesc": "想了解苦茶油好處與注意事項的人",
+"vol": 140,
+"hi": 33.57,
+"low": 0.32,
+"comp": "低",
+"compIndex": 12,
+"closeVariants": [
+"苦茶油omega"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-25",
+"keyword": "苦茶油 膽固醇",
+"group": "功效與禁忌",
+"groupDesc": "想了解苦茶油好處與注意事項的人",
+"vol": 50,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 1,
+"closeVariants": [
+"苦茶油膽固醇"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-26",
+"keyword": "空腹喝苦茶油功效",
+"group": "腸胃與空腹喝",
+"groupDesc": "在意腸胃、想空腹喝的人",
+"vol": 1600,
+"hi": 18.76,
+"low": 0.32,
+"comp": "低",
+"compIndex": 6,
+"closeVariants": [
+"空腹喝苦茶油功效"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-27",
+"keyword": "苦茶油胃食道逆流",
+"group": "腸胃與空腹喝",
+"groupDesc": "在意腸胃、想空腹喝的人",
+"vol": 320,
+"hi": 19.59,
+"low": 2.28,
+"comp": "低",
+"compIndex": 8,
+"closeVariants": [
+"苦茶油胃食道逆流"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-28",
+"keyword": "空腹喝苦茶油",
+"group": "腸胃與空腹喝",
+"groupDesc": "在意腸胃、想空腹喝的人",
+"vol": 210,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 15,
+"closeVariants": [
+"空腹喝苦茶油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-29",
+"keyword": "空腹喝苦茶油的好處",
+"group": "腸胃與空腹喝",
+"groupDesc": "在意腸胃、想空腹喝的人",
+"vol": 210,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 7,
+"closeVariants": [
+"空腹喝苦茶油的好處"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-30",
+"keyword": "早上空腹喝苦茶油",
+"group": "腸胃與空腹喝",
+"groupDesc": "在意腸胃、想空腹喝的人",
+"vol": 170,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 5,
+"closeVariants": [
+"早上空腹喝苦茶油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-31",
+"keyword": "苦茶油功效胃食道逆流",
+"group": "腸胃與空腹喝",
+"groupDesc": "在意腸胃、想空腹喝的人",
+"vol": 170,
+"hi": 17.71,
+"low": 2.29,
+"comp": "低",
+"compIndex": 19,
+"closeVariants": [
+"苦茶油功效胃食道逆流"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-32",
+"keyword": "喝苦茶油",
+"group": "腸胃與空腹喝",
+"groupDesc": "在意腸胃、想空腹喝的人",
+"vol": 170,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 3,
+"closeVariants": [
+"喝苦茶油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-33",
+"keyword": "苦茶油 胃",
+"group": "腸胃與空腹喝",
+"groupDesc": "在意腸胃、想空腹喝的人",
+"vol": 70,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 1,
+"closeVariants": [
+"苦茶油胃"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-34",
+"keyword": "苦茶油 便秘",
+"group": "腸胃與空腹喝",
+"groupDesc": "在意腸胃、想空腹喝的人",
+"vol": 40,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 11,
+"closeVariants": [
+"苦茶油便秘"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-35",
+"keyword": "苦茶油 胃潰瘍",
+"group": "腸胃與空腹喝",
+"groupDesc": "在意腸胃、想空腹喝的人",
+"vol": 30,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 0,
+"closeVariants": [
+"苦茶油胃潰瘍"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-36",
+"keyword": "苦茶油雞",
+"group": "料理情境",
+"groupDesc": "找食譜與吃法的人",
+"vol": 2400,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 1,
+"closeVariants": [
+"苦茶油雞"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-37",
+"keyword": "苦茶油麵線",
+"group": "料理情境",
+"groupDesc": "找食譜與吃法的人",
+"vol": 590,
+"hi": 89.38,
+"low": 0.8,
+"comp": "低",
+"compIndex": 10,
+"closeVariants": [
+"苦茶油麵線"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-38",
+"keyword": "苦茶油料理",
+"group": "料理情境",
+"groupDesc": "找食譜與吃法的人",
+"vol": 590,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 1,
+"closeVariants": [
+"苦茶油料理"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-39",
+"keyword": "乾煸苦茶油雞",
+"group": "料理情境",
+"groupDesc": "找食譜與吃法的人",
+"vol": 260,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 0,
+"closeVariants": [
+"乾煸苦茶油雞"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-40",
+"keyword": "苦茶油 炒菜",
+"group": "料理情境",
+"groupDesc": "找食譜與吃法的人",
+"vol": 170,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 0,
+"closeVariants": [
+"苦茶油炒菜"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-41",
+"keyword": "苦茶油怎麼吃",
+"group": "料理情境",
+"groupDesc": "找食譜與吃法的人",
+"vol": 90,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 5,
+"closeVariants": [
+"苦茶油怎麼吃"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-42",
+"keyword": "苦茶油拌麵線",
+"group": "料理情境",
+"groupDesc": "找食譜與吃法的人",
+"vol": 90,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 7,
+"closeVariants": [
+"苦茶油拌麵線"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-43",
+"keyword": "苦茶油煎蛋",
+"group": "料理情境",
+"groupDesc": "找食譜與吃法的人",
+"vol": 90,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 0,
+"closeVariants": [
+"苦茶油煎蛋"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-44",
+"keyword": "苦茶油食譜",
+"group": "料理情境",
+"groupDesc": "找食譜與吃法的人",
+"vol": 50,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 3,
+"closeVariants": [
+"苦茶油食譜"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-45",
+"keyword": "苦茶油拌飯",
+"group": "料理情境",
+"groupDesc": "找食譜與吃法的人",
+"vol": 50,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 3,
+"closeVariants": [
+"苦茶油拌飯"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-46",
+"keyword": "橄欖油推薦",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 6600,
+"hi": 15.08,
+"low": 0.5,
+"comp": "高",
+"compIndex": 100,
+"closeVariants": [
+"橄欖油推薦"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-47",
+"keyword": "特級初榨橄欖油",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 3600,
+"hi": 18.56,
+"low": 1.71,
+"comp": "高",
+"compIndex": 100,
+"closeVariants": [
+"特級初榨橄欖油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-48",
+"keyword": "冷壓初榨橄欖油",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 2900,
+"hi": 12.94,
+"low": 1.38,
+"comp": "高",
+"compIndex": 100,
+"closeVariants": [
+"冷壓初榨橄欖油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-49",
+"keyword": "橄欖油功效",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 1900,
+"hi": 7.33,
+"low": 0.23,
+"comp": "低",
+"compIndex": 27,
+"closeVariants": [
+"橄欖油功效"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-50",
+"keyword": "食用油推薦",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 1000,
+"hi": 6.86,
+"low": 0.27,
+"comp": "中",
+"compIndex": 51,
+"closeVariants": [
+"食用油推薦"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-51",
+"keyword": "橄欖油 發煙點",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 480,
+"hi": 0.61,
+"low": 0.23,
+"comp": "低",
+"compIndex": 4,
+"closeVariants": [
+"橄欖油發煙點"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-52",
+"keyword": "橄欖油 炒菜",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 390,
+"hi": 4.64,
+"low": 0.2,
+"comp": "低",
+"compIndex": 18,
+"closeVariants": [
+"橄欖油炒菜"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-53",
+"keyword": "玄米油發煙點",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 320,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 2,
+"closeVariants": [
+"玄米油發煙點"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-54",
+"keyword": "好油推薦",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 320,
+"hi": 10.36,
+"low": 0.34,
+"comp": "高",
+"compIndex": 69,
+"closeVariants": [
+"好油推薦"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-55",
+"keyword": "苦茶油 發煙點",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 260,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 2,
+"closeVariants": [
+"苦茶油發煙點"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-56",
+"keyword": "發煙點高的油",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 210,
+"hi": 23.62,
+"low": 0.55,
+"comp": "低",
+"compIndex": 4,
+"closeVariants": [
+"發煙點高的油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-57",
+"keyword": "發煙點",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 210,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 0,
+"closeVariants": [
+"發煙點"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-58",
+"keyword": "健康油推薦",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 90,
+"hi": 11.4,
+"low": 0.42,
+"comp": "高",
+"compIndex": 78,
+"closeVariants": [
+"健康油推薦"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-59",
+"keyword": "健康食用油",
+"group": "橄欖油與用油比較",
+"groupDesc": "在挑橄欖油或其他食用油的人",
+"vol": 50,
+"hi": 3.9,
+"low": 0.21,
+"comp": "低",
+"compIndex": 13,
+"closeVariants": [
+"健康食用油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-60",
+"keyword": "苦茶粕",
+"group": "肌膚與清潔",
+"groupDesc": "找苦茶粕、天然清潔與保養用法的人",
+"vol": 720,
+"hi": 1.28,
+"low": 0.56,
+"comp": "低",
+"compIndex": 33,
+"closeVariants": [
+"苦茶粕"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-61",
+"keyword": "苦茶油皮膚功效",
+"group": "肌膚與清潔",
+"groupDesc": "找苦茶粕、天然清潔與保養用法的人",
+"vol": 210,
+"hi": 15.55,
+"low": 3.03,
+"comp": "低",
+"compIndex": 9,
+"closeVariants": [
+"苦茶油皮膚功效"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-62",
+"keyword": "苦茶粉",
+"group": "肌膚與清潔",
+"groupDesc": "找苦茶粕、天然清潔與保養用法的人",
+"vol": 210,
+"hi": 3.06,
+"low": 0.72,
+"comp": "低",
+"compIndex": 31,
+"closeVariants": [
+"苦茶粉"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-63",
+"keyword": "苦茶粕 用途",
+"group": "肌膚與清潔",
+"groupDesc": "找苦茶粕、天然清潔與保養用法的人",
+"vol": 110,
+"hi": null,
+"low": null,
+"comp": "低",
+"compIndex": 12,
+"closeVariants": [
+"苦茶粕用途"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-64",
+"keyword": "苦茶油可以擦臉嗎",
+"group": "肌膚與清潔",
+"groupDesc": "找苦茶粕、天然清潔與保養用法的人",
+"vol": 70,
+"hi": 14.96,
+"low": 3.28,
+"comp": "低",
+"compIndex": 10,
+"closeVariants": [
+"苦茶油可以擦臉嗎"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-65",
+"keyword": "苦茶粉 洗碗",
+"group": "肌膚與清潔",
+"groupDesc": "找苦茶粕、天然清潔與保養用法的人",
+"vol": 50,
+"hi": 4.84,
+"low": 0.71,
+"comp": "中",
+"compIndex": 62,
+"closeVariants": [
+"苦茶粉洗碗"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-66",
+"keyword": "苦茶油 洗髮精",
+"group": "肌膚與清潔",
+"groupDesc": "找苦茶粕、天然清潔與保養用法的人",
+"vol": 40,
+"hi": 20.17,
+"low": 2.66,
+"comp": "中",
+"compIndex": 61,
+"closeVariants": [
+"苦茶油洗髮精"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-67",
+"keyword": "苦茶油 擦臉",
+"group": "肌膚與清潔",
+"groupDesc": "找苦茶粕、天然清潔與保養用法的人",
+"vol": 40,
+"hi": 15.12,
+"low": 6.15,
+"comp": "低",
+"compIndex": 10,
+"closeVariants": [
+"苦茶油擦臉"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-68",
+"keyword": "黑麻油",
+"group": "其他油品與送禮",
+"groupDesc": "黑麻油、南瓜籽油與送禮",
+"vol": 1600,
+"hi": 5.75,
+"low": 0.68,
+"comp": "高",
+"compIndex": 84,
+"closeVariants": [
+"黑麻油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-69",
+"keyword": "黑麻油推薦",
+"group": "其他油品與送禮",
+"groupDesc": "黑麻油、南瓜籽油與送禮",
+"vol": 390,
+"hi": 4.07,
+"low": 0.43,
+"comp": "中",
+"compIndex": 62,
+"closeVariants": [
+"黑麻油推薦"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-70",
+"keyword": "黑麻油功效",
+"group": "其他油品與送禮",
+"groupDesc": "黑麻油、南瓜籽油與送禮",
+"vol": 390,
+"hi": 16.14,
+"low": 0.31,
+"comp": "低",
+"compIndex": 11,
+"closeVariants": [
+"黑麻油功效"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-71",
+"keyword": "胡麻油",
+"group": "其他油品與送禮",
+"groupDesc": "黑麻油、南瓜籽油與送禮",
+"vol": 1000,
+"hi": 4.84,
+"low": 0.59,
+"comp": "中",
+"compIndex": 59,
+"closeVariants": [
+"胡麻油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-72",
+"keyword": "坐月子吃什麼",
+"group": "其他油品與送禮",
+"groupDesc": "黑麻油、南瓜籽油與送禮",
+"vol": 720,
+"hi": 25.25,
+"low": 0.54,
+"comp": "中",
+"compIndex": 65,
+"closeVariants": [
+"坐月子吃什麼"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-73",
+"keyword": "南瓜籽油",
+"group": "其他油品與送禮",
+"groupDesc": "黑麻油、南瓜籽油與送禮",
+"vol": 3600,
+"hi": 38.4,
+"low": 2.35,
+"comp": "高",
+"compIndex": 100,
+"closeVariants": [
+"南瓜籽油"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-74",
+"keyword": "南瓜籽油功效",
+"group": "其他油品與送禮",
+"groupDesc": "黑麻油、南瓜籽油與送禮",
+"vol": 1600,
+"hi": 17.66,
+"low": 0.37,
+"comp": "高",
+"compIndex": 95,
+"closeVariants": [
+"南瓜籽油功效"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-75",
+"keyword": "健康禮盒",
+"group": "其他油品與送禮",
+"groupDesc": "黑麻油、南瓜籽油與送禮",
+"vol": 390,
+"hi": 35.28,
+"low": 14.87,
+"comp": "高",
+"compIndex": 100,
+"closeVariants": [
+"健康禮盒"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-76",
+"keyword": "長輩禮物",
+"group": "其他油品與送禮",
+"groupDesc": "黑麻油、南瓜籽油與送禮",
+"vol": 170,
+"hi": 20.53,
+"low": 3.01,
+"comp": "高",
+"compIndex": 100,
+"closeVariants": [
+"長輩禮物"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-77",
+"keyword": "伴手禮推薦",
+"group": "其他油品與送禮",
+"groupDesc": "黑麻油、南瓜籽油與送禮",
+"vol": 6600,
+"hi": 26.69,
+"low": 6.3,
+"comp": "高",
+"compIndex": 100,
+"closeVariants": [
+"伴手禮推薦"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+},
+{
+"id": "hz-78",
+"keyword": "麻油雞",
+"group": "其他油品與送禮",
+"groupDesc": "黑麻油、南瓜籽油與送禮",
+"vol": 110000,
+"hi": 22.29,
+"low": 0.86,
+"comp": "低",
+"compIndex": 3,
+"closeVariants": [
+"麻油雞"
+],
+"queried": "2026-12-20",
+"currency": "TWD"
+}
+]
+}
